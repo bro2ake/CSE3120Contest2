@@ -251,7 +251,7 @@ RenderTitle PROC USES edx
   mov edx, OFFSET strHudBar
   call WriteString
   ; Enemy Name, HP, Block & Statuses on Rows 3,4
-  mov eax, lighRed + (black * 16)
+  mov eax, lightRed + (black * 16)
   call SetTextColor
   mov dl, 4
   mov dh, 3
@@ -265,20 +265,20 @@ RenderTitle PROC USES edx
   mov dh, 4
   call Gotoxy
   mov eax, white + (black * 16)
-  calll SetTextColor
+  call SetTextColor
   mov eax, enemyHP
   call WriteDec
   mov edx, OFFSET strHpSep
   call WriteString
   mov eax, enemyMaxHP
   call WriteDec
-  mov edx, OFFSET strHPTag
+  mov edx, OFFSET strHpTag
   call WriteString
   mov eax, enemyBlock
   call WriteDec
 
   ;Enemy Next Intent on Row 5
-  cmp EnemyStrenght, 0
+  cmp enemyStrength, 0
   je CheckEnemyVulnUI
   mov edx, OFFSET strStatusStr
   call WriteString
@@ -304,7 +304,7 @@ RenderTitle PROC USES edx
    call WriteString
    mov eax, enemyWeak
    call WriteDec
-   mov edx, OFFSET, strBracketEnd
+   mov edx, OFFSET strBracketEnd
    call WriteString
    
   DrawEnemyIntent:
@@ -328,7 +328,7 @@ RenderTitle PROC USES edx
    call WriteDec
    mov edx, OFFSET strIntentStrEnd
    call WriteString
-   jmp DrawDivider1
+   jmp DrawDivider
   
   PrintAtkIntent:
    mov edx, OFFSET strIntentAtk
@@ -336,27 +336,33 @@ RenderTitle PROC USES edx
    mov eax, enemyIntentVal
    add eax, enemyStrength          ; Show effective incoming attack including Strength
    call WriteDec
-   jmp DrawDivider1
+   jmp DrawDivider
 
   PrintDefIntent:
+   mov edx, OFFSET strIntentDef
+   call WriteString
+   mov eax, enemyIntentVal
+   call WriteDec
+
+  DrawDivider:
    mov edx, gray + (black * 16)
    call SetTextColor
    mov dl, 2
    mov dh, 7
    call Gotoxy
-   mov edx, OFFSET, strDivider
+   mov edx, OFFSET strDivider
    call WriteString
 
    ;Player HP, Block, Energy and Pile Counts on Rows 9 and 10
    mov dl, 4
    mov dh, 9
    call Gotoxy
-   mov eax, lighGreen + (black*16)
+   mov eax, lightGreen + (black*16)
    call SetTextColor
    mov edx, OFFSET strPlayerLabel
    call WriteString
    mov eax, playerHP
-   call WreiteDec
+   call WriteDec
    mov edx, OFFSET strHpSep
    call WriteString
    mov eax, playerMaxHP
@@ -376,7 +382,7 @@ RenderTitle PROC USES edx
    call WriteString
 
   CheckPlayerVulnUI:    ;Checks in player is vuln, if so draws it, if not, skips
-   cmp PlayerVulnerable, 0
+   cmp playerVulnerable, 0
    jle CheckPlayerWeakUI
    mov edx, OFFSET strStatusVuln
    call WriteString
@@ -386,7 +392,7 @@ RenderTitle PROC USES edx
    call WriteString
 
   CheckPlayerWeakUI:    ;Checks in player is weak, if so draws it, if not, skips
-   cmp PlayerWeak,0
+   cmp playerWeak,0
    jle DrawEnergyAndPiles
    mov edx, OFFSET strStatusWeak
    call WriteString
@@ -447,10 +453,10 @@ RenderTitle PROC USES edx
    movzx eax, uiCostTable[esi-1]
    cmp playerEnergy, eax
    jl CardUnaffordable
-   mov eax, white+(black*15_
+   mov eax, white+(black*16)
    jmp ApplyCardColor
   CardUnaffordable:
-   mov eax, darkGray + (black * 16)
+   mov eax, gray + (black * 16)
   ApplyCardColor:
    call SetTextColor
    ; Print the card number [1] through [9]
