@@ -61,6 +61,24 @@ PlayCard PROC USES eax ebx ecx edx esi edi
  DispatchEffect:		;jmp to card effect handler from the jump table.
   mov eax, cardJumpTable[ebx*4-4]
   jmp eax
+ 
+ ;Starter Card ( 1, 2, 3 )
+ Eff_Strike:
+  mov eax, 6
+  call DealDamageToEnemy
+  jmp DonePlayCard
+
+ Eff_Defend:
+  mov eax, 5
+  call GainPlayerBlock
+  jmp DonePlayCard
+
+ Eff_Bash:
+  mov eax, 8
+  call DealDamageToEnemy
+  add enemyVulnerable, 2
+  jmp DonePlayCard
+
 
  DonePlayCard:
   ret
