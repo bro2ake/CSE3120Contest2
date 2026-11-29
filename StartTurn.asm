@@ -15,4 +15,15 @@ StartTurn PROC USES eax ecx
   loop DrawHandLoop
  ret
 StartTurn ENDP
+
+DrawOneCard PROC USES eax ecx esi
+ ; Prevent hand overflow of 10 cards
+
+ ; Check if drawPile has any available cards
+
+ ; if drawPile is empty, check discardPile to reshuffle
+
+ ; Move all cards from discard to draw and shuffle.
+
+ DrawOneCard ENDP
 END
