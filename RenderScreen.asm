@@ -307,6 +307,20 @@ RenderTitle PROC USES edx
    mov edx, OFFSET, strBracketEnd
    call WriteString
    
+  DrawEnemyIntent:
+   mov dl, 4
+   mov dh, 5
+   call Gotoxy
+   mov eax, yellow + (black * 16)
+   call SetTextColor
+   mov edx, OFFSET strIntentLabel
+   call WriteString
+
+   mov eax, enemyIntentType
+   cmp eax, INTENT_ATTACK
+   je  PrintAtkIntent
+   cmp eax, INTENT_DEFEND
+   je  PrintDefIntent
 
 
 
