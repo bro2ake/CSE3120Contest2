@@ -443,7 +443,16 @@ RenderTitle PROC USES edx
   call Gotoxy
 
   ;highlight the card if it is affordable, dim to gray if it costs more than current energy.
-
+   movzx esi, handPile[ebx]
+   movzx eax, uiCostTable[esi-1]
+   cmp playerEnergy, eax
+   jl CardUnaffordable
+   mov eax, white+(black*15_
+   jmp ApplyCardColor
+  CardUnaffordable:
+   mov eax, darkGray + (black * 16)
+  ApplyCardColor:
+   
 
 
   ret
