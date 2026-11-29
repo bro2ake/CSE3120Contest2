@@ -1,5 +1,17 @@
-.386
-.model flat, stdcall
-option casemap:none
-END
+INCLUDE Irvine32.inc
+INCLUDE GameData.inc
 
+.data
+; energy cost table indexed for cards 1 through 23
+ cardCostTable	BYTE 1, 1, 2			; Strike, Defend, Bash
+				BYTE 1, 2, 1, 0, 2		; Overclock, Firewall, Zeroday, cache-hit, core dump
+				BYTE 1, 1, 2, 1, 0		; mem leak, thread pool, deadlock, stack smash, bit shift
+				BYTE 3, 1, 1, 0, 1		; kernel panic, hot patch, garbage coll, inline asm, branch predict
+				BYTE 2, 1, 2, 1, 2		; Pipline flush, rootkit, sandbox, syscall, hardreboot
+; jump table for all card effects.
+cardJumpTable   DWORD OFFSET Eff_Strike, OFFSET Eff_Defend, OFFSET Eff_Bash
+                DWORD OFFSET Eff_Overclock, OFFSET Eff_Firewall, OFFSET Eff_ZeroDay, OFFSET Eff_CacheHit, OFFSET Eff_CoreDump
+                DWORD OFFSET Eff_MemLeak, OFFSET Eff_ThreadPool, OFFSET Eff_Deadlock, OFFSET Eff_StackSmash, OFFSET Eff_BitShift
+                DWORD OFFSET Eff_KernelPanic, OFFSET Eff_HotPatch, OFFSET Eff_GarbageColl, OFFSET Eff_InlineASM, OFFSET Eff_BranchPred
+                DWORD OFFSET Eff_PipelineFlush, OFFSET Eff_Rootkit, OFFSET Eff_Sandbox, OFFSET Eff_Syscall, OFFSET Eff_Reboot
+END
