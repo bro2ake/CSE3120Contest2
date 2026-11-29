@@ -46,10 +46,10 @@ main PROC
   jge AllStagesCleared		;completed all three stages, jump to victory screen.
 
   ;Load enemy stats, copy MasterDeck, shuffle
-  ;INVOKE InitStage, currentStage		- TO BE IMPLEMENTED
+  call InitStage
 
   ;call RunCombatStage					- TO BE IMPLEMENTED
-  cmp eax,0				;if eax is 0, the playerHP is 0
+  cmp eax,0				;if eax is 0, the playerHP is 0, if eax is 1, the enemy was defeated.
   je PlayerDefeated
 
   ;Check if there is another stage before offering a reward.
