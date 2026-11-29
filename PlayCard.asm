@@ -125,6 +125,19 @@ PlayCard PROC USES eax ebx ecx edx esi edi
   add enemyWeak, 2
   jmp DonePlayCard
 
+ Eff_StackSmash:	; Deal 6 Damage, gain 6 block
+  mov eax, 6
+  call DealDamageToEnemy
+  mov eax, 6
+  call GainPlayerBlock
+  jmp DonePlayCard
+ 
+ Eff_BitShift:		; Gain 4 block, Draw One card
+  mov eax, 4
+  call GainPlayerBlock
+  call DrawOneCard
+  jmp DonePlayCard
+
  DonePlayCard:
   ret
 PlayCard ENDP
