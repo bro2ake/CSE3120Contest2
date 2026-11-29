@@ -35,10 +35,6 @@ ruleLine3 BYTE " * Defeat 3 consecuitive daemons & draw new cards between combat
 promptStr BYTE "          >>> PRESS [ENTER] OR CLICK TO INITIALIZE <<<",0
 quitStr	  BYTE "                     (Press [ESC] to abort)"			 ,0
 
-;input Handling
-hStdIn DWORD ?
-inputRec INPUT_RECORD <>
-eventsRead DWORD ?
 .code
 RenderTitle PROC USES edx
  mov eax, lightGray + (black * 16) ;set background black with light gray text
@@ -157,10 +153,6 @@ RenderTitle PROC USES edx
  mov edx, OFFSET quitStr
  call WriteString
  call Delay
-
- ENABLE_WINDOW_INPUT	EQU 0008h
- ENABLE_MOUSE_INPUT		EQU	0010h
- ENABLE_EXTENDED_FLAGS	EQU	0080h
 
  INVOKE GetStdHandle, STD_INPUT_HANDLE	;input
  mov hStdIn, eax
