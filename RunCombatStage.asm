@@ -93,6 +93,11 @@ CombatWon:
  ret
 
 CombatLost:
+ call RenderCombat
+ mov eax, 400
+ call Delay
+ mov eax,0		; return 0 means stage was lost
+ ret
 
 RunCombatStage ENDP
 END
