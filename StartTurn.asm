@@ -38,9 +38,20 @@ DrawOneCard PROC USES eax ecx esi
   jmp MoveDiscardLoop
 
  FinishReshuffle: 
+  mov drawCount,ecx
+  mov discardCount,0
+  call ShuffleDrawPile
 
  PopTopCard:
+  ;pop top card (drawPile[drawCount-1])
+  dec drawCount
+  mov esi, drawCount
+  mov al, drawPile[esi]
 
+  ;push into handPile
+  mov esi, handCount
+  mov handPile[esi],al
+  inc handCount
  DoneDraw:
   ret
  DrawOneCard ENDP
