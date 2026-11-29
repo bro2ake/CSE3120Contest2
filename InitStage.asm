@@ -81,6 +81,21 @@ ShuffleDrawPile PROC USES eax ebx ecx edx
 
  dec ecx
  ShuffleLoop:
+  cmp ecx,0
+  jle DoneShuffle
+
+  mov eax, ecx
+  inc eax			;upper bound eax+1
+  call RandomRannge
+
+  ;swap drawPile[ecx] and drawPile[eax]
+  mov bl, drawPile[ecx]
+  mov dl, drawPile[eax]
+  mov drawPile[ecx], dl
+  mov drawPile[eax], bl
+
+  dec ecx
+  jmp ShuffleLoop
 
  DoneShuffle:
   ret
