@@ -18,7 +18,18 @@ InitStage PROC USES eax ecx esi
  mov enemyWeak,0
  mov enemyTurnIndex,0
 
+ ; Reset card piles
+ mov handCount,0
+ mov discardCount,0
+ mov stageClearedFlag,0
+
  ; Configure stage specific stats
+ mov eax, currentStage
+ cmp eax,1
+ je SetupStage1
+ cmp eax,2
+ je SetupStage2
+ jmp SetupStage3
 
  SetupStage1:
 
