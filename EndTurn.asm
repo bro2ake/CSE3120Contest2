@@ -136,10 +136,17 @@ EndTurn PROC USES eax ebx ecx edx esi
    jmp S1M2
 
    S1M0:    ;Defend 12
-
+   mov EnemyIntentType, INTENT_DEFEND
+   mov enemyIntentVal, 12
+   ret
    S1M1:    ; Attack 14
-
+   mov EnemyIntentType, INTENT_ATTACK
+   mov enemyIntentVal, 14
+   ret
    S1M2:    ; Buff +2 Strength
+   mov EnemyIntentType, INTENT_BUFF
+   mov enemyIntentVal, 2
+   ret
 
   AIStage2: ;Assembly of God: alternates between Attack 14 -> Buff +3 Strength -> Heavy Attack 20
 EndTurn ENDP
