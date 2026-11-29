@@ -206,7 +206,23 @@ GainPlayerBlock PROC
 GainPlayerBlock ENDP
 
 DealDamageToEnemy PROC USES eax ebx
+ add eax, playerStrength
+ cmp eax, 0
+ jge CheckPlayerWeak
+ xor eax, eax
+
+ CheckPlayerWeak:
+  cmp playerWeak,0
+  jle CheckEnemyVuln
+  imul eax, 3	; Multiple by 3
+  shr, 2		; Divide By 4		(*0.75)
  
+ CheckEnemyVuln:
+  cmp enemyVulnerable,0
+  jle ApplyEnemyBlock
+  imul eax, 3
+  shr eax, 1
+
  ret
 DealDamageToEnemy ENDP
 END
