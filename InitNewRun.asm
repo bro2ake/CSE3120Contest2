@@ -131,8 +131,22 @@ DraftStartingCards PROC USES eax ebx ecx edx esi edi
   jne NextDraftRow
   mov edx, OFFSET strPickedTag
   call WriteString
+
  NextDraftRow:
-  
+  inc ebx
+  jmp DrawDraftRows
+
  DraftInputLoop:
+ cmp picksRemaining, 0
+ jle DoneDraft
+
+ INVOKE ReadConsoleInputA, hStdIn, ADDR inputRec, 1, ADDR eventsRead
+ lea esi, inputRec.Event
+
+ cmp inputRec.EventType, KEY_EVENT
+ je DraftKey
+ cmp inputRec.EventType, MOUSE_EVENT
+ je DraftMouse
+ jmp DraftInputLoop
 
 END
