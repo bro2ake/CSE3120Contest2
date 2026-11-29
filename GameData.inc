@@ -76,6 +76,9 @@ EXTERNDEF draftSelected:BYTE
 EXTERNDEF picksRemaining:DWORD
 EXTERNDEF catalogStrTable:DWORD
 
+EXTERNDEF strDraftTitle:BYTE
+EXTERNDEF strPickedTag:BYTE
+
 ;Win32 Console Constants, only defines if Irvine32 hasn't defined them yet.
 IFNDEF ENABLE_WINDOW_INPUT
  ENABLE_WINDOW_INPUT	EQU	0008h
