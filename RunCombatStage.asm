@@ -4,11 +4,11 @@ INCLUDE GameData.inc
 .code
 RunCombatStage PROC USES ebx ecx edx esi
 TurnStart:
- ;call StartTurn
+ call StartTurn
 
 ActionLoop:
 ; Render current combat HUD, enemy intent, and handPile
- ;call RenderCombat
+ call RenderCombat
 
  cmp enemyHP, 0
  jle CombatWon
@@ -44,7 +44,7 @@ HandleCombatKey:
  cmp eax, handCount
  jge ActionLoop
 
- ;call PlayCard
+ call PlayCard
  jmp ActionLoop
 
 HandleCombatMouse:
@@ -65,10 +65,15 @@ HandleCombatMouse:
  jg CheckHandClick
  jmp DoEndTurn
 
- 
-
 CheckHandClick:
+ cmp eax, 14
+ jl ActionLoop
+ sub eax, 14
+ cmp eax, handCount
+ jge ActionLoop
 
+ call PlayCard
+ jmp ActionLoop
 DoEndTurn:
 
 CombatWon:
