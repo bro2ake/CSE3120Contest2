@@ -20,7 +20,21 @@ EndTurn PROC USES eax ebx ecx edx esi
   mov handCount,0	;reset card count value
   mov enemyBlock,0	; reset enemy block value
 
+  ;Execute enemies current intent
+  mov eax, enemyIntentType
+  cmp eax, INTENT_ATTACK
+  je ExecEnemyAttack
+  cmp eax, INTENT_DEFEND
+  je ExecEnemyDefend
+  cmp eax, INTENT_BUFF
+  je ExecEnemyBuff
+  jmp TickStatuses
+ 
+ ExecEnemyAttack:
 
+ ExecEnemyDefend:
+
+ ExecEnemyBuff:
 
 EndTurn ENDP
 END
