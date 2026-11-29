@@ -35,6 +35,26 @@ ruleLine3 BYTE " * Defeat 3 consecuitive daemons & draw new cards between combat
 promptStr BYTE "          >>> PRESS [ENTER] OR CLICK TO INITIALIZE <<<",0
 quitStr	  BYTE "                     (Press [ESC] to abort)"			 ,0
 
+strHudHeader    BYTE "================ CACHE INTERRUPT // STAGE ", 0
+strHudBar       BYTE " ================", 0
+strEnemyLabel   BYTE "ENEMY:  ", 0
+strIntentLabel  BYTE "INTENT: ", 0
+strIntentAtk    BYTE "ATTACK for ", 0
+strIntentDef    BYTE "DEFEND for ", 0
+strIntentBuff   BYTE "BUFF (+", 0
+strIntentStrEnd BYTE " Strength)", 0
+
+strPlayerLabel  BYTE "PLAYER: ", 0
+strHpSep        BYTE " / ", 0
+strHpTag        BYTE " HP   |   BLOCK: ", 0
+strEnergyTag    BYTE "ENERGY: ", 0
+strPileTag      BYTE "   |   DRAW: ", 0
+strDiscardTag   BYTE "   |   DISCARD: ", 0
+strStatusStr    BYTE "   [STR +", 0
+strStatusVuln   BYTE " [VULN ", 0
+strStatusWeak   BYTE " [WEAK ", 0
+strBracketEnd   BYTE "]", 0
+
 .code
 RenderTitle PROC USES edx
  mov eax, lightGray + (black * 16) ;set background black with light gray text
@@ -173,7 +193,7 @@ RenderTitle PROC USES edx
  cmp (KEY_EVENT_RECORD PTR [esi]).bKeyDown,0 ;only on key down movement
  je TitleInputLoop
 
- movzx eax, (KEY_EVENT_RECORD PTR [esi]).wVirtualKeyCode
+ movzx eax, (KEY_EVENT_RECORD PTR [esi]).wVirtualKeyCode 
  cmp eax, 0Dh			; ENTER key
  je StartSelected
  cmp eax, 20h			; SPACE key
