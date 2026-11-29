@@ -23,8 +23,24 @@ ActionLoop:
  jmp ActionLoop
 
 HandleCombatKey:
-
+ 
 HandleCombatMouse:
+ cmp (MOUSE_EVENT_RECORD PTR [esi]).dwEventFlags, 0
+ jne ActionLoop
+ test (MOUSE_EVENT_RECORD PTR [esi]).dwButtonState, 0001h
+ jz  ActionLoop
+
+ mov eax, (MOUSE_EVENT_RECORD PTR [esi]).dwMousePosition	;extract X and Y
+ movzx ebx,ax
+ shr eax,16
+
+ cmp eax, 22		;Check end turn button with hitbox (Y =22, X = 60..74; SUBJECT TO CHANGE)
+ jne CheckHandClick
+ cmp ebx, 60
+ jl CheckHandClick
+ cmp ebx, 74
+ jg CheckHandClick
+ jmp DoEndTurn
 
 CheckHandClick:
 
