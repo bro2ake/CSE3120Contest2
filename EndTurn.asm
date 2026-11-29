@@ -149,5 +149,27 @@ EndTurn PROC USES eax ebx ecx edx esi
    ret
 
   AIStage2: ;Assembly of God: alternates between Attack 14 -> Buff +3 Strength -> Heavy Attack 20
+   mov eax, enemyTurnIndex
+   xor edx, edx
+   mov ebx, 3
+   div ebx
+   cmp edx,0
+   je S2M0
+   cmp edx, 1
+   je S2M1
+   jmp S2M2
+
+   S2M0:    ;Attack 14
+   mov EnemyIntentType, INTENT_ATTACK
+   mov enemyIntentVal, 14
+   ret
+   S2M1:    ;Buff +3 Strength
+   mov EnemyIntentType, INTENT_BUFF
+   mov enemyIntentVal, 3
+   ret
+   S2M2:    ; Heavy Attack 20
+   mov EnemyIntentType, INTENT_ATTACK
+   mov enemyIntentVal, 20
+   ret
 EndTurn ENDP
 END
