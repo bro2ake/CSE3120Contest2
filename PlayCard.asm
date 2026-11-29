@@ -160,10 +160,25 @@ PlayCard PROC USES eax ebx ecx edx esi edi
   inc playerEnergy
   jmp DonePlayCard
 
- Eff_BranchPred:
+ Eff_BranchPred:	; Deal 8 damage, draw one card
   mov eax, 8
   call DealDamageToEnemy
   call DrawOneCard
+  jmp DonePlayCard
+
+ Eff_PipelineFlush:	;Deal 14 Damage, then apply Weak
+  mov eax, 14
+  call DealDamageToEnemy
+  inc enemyWeak
+  jmp DonePlayCard
+
+ Eff_Rootkit:		; Add 2 Strength to Player
+  add okayerStrength, 2
+  jmp DonePlayCard
+
+ Eff_Sandbox:		; Gain 15 Block
+  mov eax, 15
+  call GainPlayerBlock
   jmp DonePlayCard
 
  DonePlayCard:
