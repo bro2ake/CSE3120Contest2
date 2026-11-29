@@ -63,76 +63,76 @@ PlayCard PROC USES eax ebx ecx edx esi edi
   jmp eax
  
  ;Starter Card ( 1, 2, 3 )
- Eff_Strike:
+ Eff_Strike::
   mov eax, 6
   call DealDamageToEnemy
   jmp DonePlayCard
 
- Eff_Defend:
+ Eff_Defend::
   mov eax, 5
   call GainPlayerBlock
   jmp DonePlayCard
 
- Eff_Bash:
+ Eff_Bash::
   mov eax, 8
   call DealDamageToEnemy
   add enemyVulnerable, 2
   jmp DonePlayCard
 
  ; Draftable card catalog
- Eff_Overclock:		; Draw 2 cards
+ Eff_Overclock::		; Draw 2 cards
   call DrawOneCard
   call DrawOneCard
   jmp DonePlayCard
 
- Eff_Fire_wall:		; Gain 12 block, draw 1 card
+ Eff_Firewall::		; Gain 12 block, draw 1 card
   mov eax, 10
   call GainPlayerBlock
   call DrawOneCard
   jmp DonePlayCard
 
- Eff_ZeroDay:		; Deal 10 Damage, then apply 2 vulnerable
+ Eff_ZeroDay::		; Deal 10 Damage, then apply 2 vulnerable
   mov eax,10
   call DealDamageToEnemy
   add enemyVulnerable, 2
   jmp DonePlayCard
  
- Eff_CacheHit:		; Deal 4 Damage, Draw One card
+ Eff_CacheHit::		; Deal 4 Damage, Draw One card
   mov eax, 4
   call DealDamageToEnemy
   call DrawOneCard
   jmp DonePlayCard
  
- Eff_CoreDump:		; Deal 18 Damage
+ Eff_CoreDump::		; Deal 18 Damage
   mov eax, 18
   call DealDamageToEnemy
   jmp DonePlayCard
 
- Eff_MemLeak:		; Decrease enemy strength by 2
+ Eff_MemLeak::		; Decrease enemy strength by 2
   sub enemyStrength,2
   jmp DonePlayCard
 
- Eff_ThreadPool:	; Deal 5 Damage to enemy twice
+ Eff_ThreadPool::	; Deal 5 Damage to enemy twice
   mov eax, 5
   call DealDamageToEnemy
   mov eax, 5
   call DealDamageToEnemy
   jmp DonePlayCard
 
- Eff_Deadlock:		; Gain 10 Block, inflict 2 weakness to enemy
+ Eff_Deadlock::		; Gain 10 Block, inflict 2 weakness to enemy
   mov eax, 10
   call GainPlayerBlock
   add enemyWeak, 2
   jmp DonePlayCard
 
- Eff_StackSmash:	; Deal 6 Damage, gain 6 block
+ Eff_StackSmash::	; Deal 6 Damage, gain 6 block
   mov eax, 6
   call DealDamageToEnemy
   mov eax, 6
   call GainPlayerBlock
   jmp DonePlayCard
  
- Eff_BitShift:		; Gain 4 block, Draw One card
+ Eff_BitShift::		; Gain 4 block, Draw One card
   mov eax, 4
   call GainPlayerBlock
   call DrawOneCard
@@ -215,7 +215,7 @@ DealDamageToEnemy PROC USES eax ebx	;Takes in EAX as input
   cmp playerWeak,0
   jle CheckEnemyVuln
   imul eax, 3	; Multiple by 3
-  shr, 2		; Divide By 4		(*0.75)
+  shr eax, 2		; Divide By 4		(*0.75)
  
  CheckEnemyVuln:
   cmp enemyVulnerable,0
@@ -236,7 +236,7 @@ DealDamageToEnemy PROC USES eax ebx	;Takes in EAX as input
   mov enemyHP, 0
   jmp DoneEnemyDmg
  
- EnemyBlockedAll
+ EnemyBlockedAll:
   sub enemyBlock, eax
 
  DoneEnemyDmg:
