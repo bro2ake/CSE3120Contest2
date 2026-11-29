@@ -338,6 +338,17 @@ RenderTitle PROC USES edx
    call WriteDec
    jmp DrawDivider1
 
+  PrintDefIntent:
+   mov edx, gray + (black * 16)
+   call SetTextColor
+   mov dl, 2
+   mov dh, 7
+   call Gotoxy
+   mov edx, OFFSET, strDivider
+   call WriteString
+
+   ;Player HP, Block, Energy and Pile Counts on Rows 9 and 10
+
 
 
   ret
