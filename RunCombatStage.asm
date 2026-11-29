@@ -75,6 +75,15 @@ CheckHandClick:
  call PlayCard
  jmp ActionLoop
 DoEndTurn:
+ call EndTurn		;Discards hand, executes enemy intent, ticks statuses
+
+ cmp enemyHP, 0		;Player Won
+ jle CombatWon
+
+ cmp playerHP, 0	;Player Lost
+ jle CombatLost
+
+ jmp TurnStart
 
 CombatWon:
  call RenderCombat
