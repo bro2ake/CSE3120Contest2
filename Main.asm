@@ -9,7 +9,7 @@ INCLUDE Structs.inc
 INCLUDE GameData.inc
 
 InitNewRun		PROTO		;Sets PlayerHP, copies StarterDeck into MasterDeck
-InitStage		PROTO		;Loads enemies for currentStage, resets piles and shuffles
+;InitStage		PROTO		;Loads enemies for currentStage, resets piles and shuffles
 RunCombatStage	PROTO		;Runs turn loop; returns EAX = 1 for wins and EAX = 0 for losses
 RunCardReward	PROTO		;Shows 3 random card rewards to pick from
 
@@ -22,7 +22,6 @@ RenderGameOver	PROTO		;Draws defeat screen
  hStdOut		DWORD ?
  cursorInfo		CONSOLE_CURSOR_INFO <1,FALSE>; Size = 1, bVisibile = FALSE
 
- currentStage	DWORD 0
  totalStages	DWORD 3
 .code
 main PROC
@@ -37,8 +36,8 @@ main PROC
 
  GameRestart:
   ;Title Screen and Run Initialization
-  ;call RenderTitle			- TO BE IMPLEMENTED
-  ;call InitNewRun			- TO BE IMPLEMENTED
+  call RenderTitle
+  call InitNewRun
   mov currentStage,0
 
  StageLoop:		;Outer 3-Stage Progression loop for stages 1,2,3
