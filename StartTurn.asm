@@ -29,6 +29,18 @@ DrawOneCard PROC USES eax ecx esi
  jle DoneDraw
  ; Move all cards from discard to draw and shuffle.
  xor esi,esi
+ MovDiscardLoop:
+  cmp esi, ecx
+  jge FinishReshuffle
+  mov al, discardPile[esi]
+  mov drawPile[esi],al
+  inc esi
+  jmp MoveDiscardLoop
+
+ FinishReshuffle: 
+
+ PopTopCard:
+
  DoneDraw:
   ret
  DrawOneCard ENDP
