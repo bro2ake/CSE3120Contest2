@@ -160,7 +160,18 @@ DraftStartingCards PROC USES eax ebx ecx edx esi edi
   cmp al, '5'
   jg DraftInputLoop
  DraftMouse:
+ ; If key press was mouse, record where it is.
+  cmp (MOUSE_EVENT_RECORD PTR [esi]).dwEventFlags, 0
+  jne DraftInputLoop
+  test (MOUSE_EVENT_RECORD PTR [esi]).dwMousePosition
+  shr eax, 16
+  cmp eax, 5
+  jl DraftInputLoop
+  cmp eax, 9
+  jg DraftInputLoop
 
+  sub eax, 5
+  mov ebx, eax
  SelectDraftSlot:
 
  DoneDraft:
