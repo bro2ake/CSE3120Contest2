@@ -18,12 +18,18 @@ StartTurn ENDP
 
 DrawOneCard PROC USES eax ecx esi
  ; Prevent hand overflow of 10 cards
-
+ cmp handCount, 10
+ jge DoneDraw
  ; Check if drawPile has any available cards
-
+ cmp drawCount,0
+ jg PopTopCard
  ; if drawPile is empty, check discardPile to reshuffle
-
+ mov ecx, discardCount
+ cmp ecx,0
+ jle DoneDraw
  ; Move all cards from discard to draw and shuffle.
-
+ xor esi,esi
+ DoneDraw:
+  ret
  DrawOneCard ENDP
 END
