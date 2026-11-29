@@ -46,7 +46,21 @@ PlayCard PROC USES eax ebx ecx edx esi edi
   jmp ShiftHandLoop
 
  FinishHandRemove:
-  
+  dec handCount
+
+  ;send card to discard pile, skip this step if card exhausts, like with HotPatch and InlineASM
+  cmp ebx, CARD_HOT_PATCH
+  je DispatchEffect
+  cmp ebx, CARD_INLINE_ASM
+  je DispatchEffect
+
+  mov edi, discardCount
+  mov discardPile[edi], bl
+  inc discardCount
+
+ DispatchEffect:		;jmp to card effect handler from the jump table.
+  mov eax, cardJumpTable[ebx*4-4]
+  jmp eax
 
  DonePlayCard:
   ret
