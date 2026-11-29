@@ -238,7 +238,18 @@ RenderTitle PROC USES edx
   call Clrscr
 
   ; Top Stage Banner on Row 1
-
+  mov eax, lightCyan + (black * 16)
+  call SetTextColor
+  mov dl, 2
+  mov dh, 1
+  call Gotoxy
+  mov edx, OFFSET strHudHeader
+  call WriteString
+  mov eax, currentStage
+  inc eax
+  call WriteDec
+  mov edx, OFFSET strHudBar
+  call WriteString
   ; Enemy Name, HP, Block & Statuses on Rows 3,4
 
   ;Enemy Next Intent on Row 5
