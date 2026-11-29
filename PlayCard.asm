@@ -200,12 +200,12 @@ PlayCard PROC USES eax ebx ecx edx esi edi
   ret
 PlayCard ENDP
 
-GainPlayerBlock PROC
+GainPlayerBlock PROC		; Takes in EAX as input
  add playerBlock, eax
  ret
 GainPlayerBlock ENDP
 
-DealDamageToEnemy PROC USES eax ebx
+DealDamageToEnemy PROC USES eax ebx	;Takes in EAX as input
  add eax, playerStrength
  cmp eax, 0
  jge CheckPlayerWeak
@@ -235,8 +235,11 @@ DealDamageToEnemy PROC USES eax ebx
   jge DoneEnemyDmg
   mov enemyHP, 0
   jmp DoneEnemyDmg
-  
- DoneEnemeyDmg:
- ret
+ 
+ EnemyBlockedAll
+  sub enemyBlock, eax
+
+ DoneEnemyDmg:
+  ret
 DealDamageToEnemy ENDP
 END
