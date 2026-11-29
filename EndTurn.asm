@@ -106,16 +106,23 @@ EndTurn PROC USES eax ebx ecx edx esi
    mov ebx, 3
    div ebx
    cmp edx,0
-   je S1M0
+   je S0M0
    cmp edx, 1
-   je S1M1
-   jmp S1M2
+   je S0M1
+   jmp S0M2
 
    S0M0:	;Attack 8
-
+    mov EnemyIntentType, INTENT_ATTACK
+    mov enemyIntentVal, 8
+    ret
    S0M1:	;Attack 11
-
+    mov EnemyIntentType, INTENT_ATTACK
+    mov enemyIntentVal, 11
+    ret
    S0M2:	;Defend 6
+   mov EnemyIntentType, INTENT_DEFEND
+   mov enemyIntentVal, 6
+   ret
 
   AIStage1: ;Kernel Daemon: alternates between Defend 12 -> Attack 14 -> Buff +2 Strength
 
