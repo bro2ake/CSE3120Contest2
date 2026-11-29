@@ -125,6 +125,21 @@ EndTurn PROC USES eax ebx ecx edx esi
    ret
 
   AIStage1: ;Kernel Daemon: alternates between Defend 12 -> Attack 14 -> Buff +2 Strength
+   mov eax, enemyTurnIndex
+   xor edx, edx
+   mov ebx, 3
+   div ebx
+   cmp edx,0
+   je S1M0
+   cmp edx, 1
+   je S1M1
+   jmp S1M2
+
+   S1M0:    ;Defend 12
+
+   S1M1:    ; Attack 14
+
+   S1M2:    ; Buff +2 Strength
 
   AIStage2: ;Assembly of God: alternates between Attack 14 -> Buff +3 Strength -> Heavy Attack 20
 EndTurn ENDP
