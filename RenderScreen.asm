@@ -422,6 +422,17 @@ RenderTitle PROC USES edx
    call WriteString
    mov eax, discardCount
    call WriteDec
+
+   ;Hand Header on Row 12 and Hands Cards on Rows 14 Through 14 + handCount
+   mov dl, 4
+   mov dh,12
+   call Gotoxy
+   mov eax, white + (black*16)
+   call SetTextColor
+   mov edx, OFFSET strHandHeader
+   call WriteString
+   
+   xor ebx, ebx     ; EBX is hand slot index.
    
 
 
