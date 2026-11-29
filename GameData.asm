@@ -34,7 +34,14 @@ INCLUDE GameData.inc
  enemyStrength      DWORD   0
  enemyWeak          DWORD   0
  enemyTurnIndex     DWORD   0
- enemyVulnerable   DWORD   0
+ enemyVulnerable    DWORD   0
+ 
+ strEnemy1       BYTE "FIREWALL SENTRY (Stage 1)", 0
+ strEnemy2       BYTE "KERNEL DAEMON (Stage 2)", 0
+ strEnemy3       BYTE "ROOT SUPERVISOR (Stage 3 Boss)", 0
+
+ enemyNameTable  DWORD OFFSET strEnemy1, OFFSET strEnemy2, OFFSET strEnemy3
+ enemyNamePtr    DWORD OFFSET strEnemy1
 
 ; Card Piles
  masterDeck			BYTE	40 DUP(0)
