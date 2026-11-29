@@ -138,6 +138,19 @@ PlayCard PROC USES eax ebx ecx edx esi edi
   call DrawOneCard
   jmp DonePlayCard
 
+ Eff_KernelPanic:	; Deal 26 Damage
+  mov eax, 26
+  call DealDamageToEnemy
+  jmp DonePlayCard
+
+ Eff_HotPatch:		; Heal 6 HP
+  add playerHP, 6
+  mov eax, playerMaxHP
+  cmp playerHP, eax
+  jle DonePlayCard
+  mov playerHP, eax
+  jmp DonePlayCard
+
  DonePlayCard:
   ret
 PlayCard ENDP
