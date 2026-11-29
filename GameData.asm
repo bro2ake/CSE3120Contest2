@@ -34,6 +34,7 @@ INCLUDE GameData.inc
  enemyStrength      DWORD   0
  enemyWeak          DWORD   0
  enemyTurnIndex     DWORD   0
+ enemyVulnerable   DWORD   0
 
 ; Card Piles
  masterDeck			BYTE	40 DUP(0)
@@ -43,6 +44,7 @@ INCLUDE GameData.inc
  handCount			DWORD	0
  discardPile		BYTE	40 DUP(0)
  discardCount		DWORD   0
+ drawCount          DWORD   0
 
  ; Pool holding cards 0-19 for initial and post-stage card rewards.
  catalogPool		BYTE 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19
