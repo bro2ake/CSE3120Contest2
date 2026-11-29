@@ -29,10 +29,17 @@ InitNewRun PROC USES eax ecx esi
  AddDefends:
   mov masterDeck[esi], CARD_DEFEND
   inc esi
+  loop AddDefends
+
+  mov masterDeck[esi], CARD_BASH
+  inc esi
   mov masterDeckCount, esi
+
 
   call RollDraftPool		;choose 5 unique cards for picking
   call DraftStartingCards	;select 2 of the cards and add them to player hand.
+  
+
   
   ret
 InitNewRun ENDP
@@ -168,6 +175,9 @@ DraftStartingCards PROC USES eax ebx ecx edx esi edi
   cmp (MOUSE_EVENT_RECORD PTR [esi]).dwEventFlags, 0
   jne DraftInputLoop
   test (MOUSE_EVENT_RECORD PTR [esi]).dwMousePosition, 0001h
+  jz DraftInputLoop
+
+  mov eax, (MOUSE_EVENT_RECORD PTR [esi]).dwMousePosition
   shr eax, 16
   cmp eax, 5
   jl DraftInputLoop
@@ -185,7 +195,7 @@ DraftStartingCards PROC USES eax ebx ecx edx esi edi
  mov al, draftChoices[ebx]
  mov edi, masterDeckCount
  mov masterDeck[edi], al
- mov edi, masterDeckCount
+ inc masterDeckCount
  dec picksRemaining
 
  jmp RedrawDraft
