@@ -222,7 +222,21 @@ DealDamageToEnemy PROC USES eax ebx
   jle ApplyEnemyBlock
   imul eax, 3
   shr eax, 1
+ 
+ ApplyEnemyBlock:
+  mov ebx, enemyBlock
+  cmp ebx, eax
+  jge EnemyBlockAll
 
+  sub eax, ebx
+  mov enemyBlock, 0
+  sub enemyHP, eax
+  cmp enemyHp, 0
+  jge DoneEnemyDmg
+  mov enemyHP, 0
+  jmp DoneEnemyDmg
+  
+ DoneEnemeyDmg:
  ret
 DealDamageToEnemy ENDP
 END
