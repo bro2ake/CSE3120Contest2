@@ -31,8 +31,24 @@ EndTurn PROC USES eax ebx ecx edx esi
   jmp TickStatuses
  
  ExecEnemyAttack:
+  ; total damage is enemyIntentVal + enemyStrength
+  mov eax, enemyIntentVal
+  add eax, enemyStrength
 
+  ; Apply weak (-25% damage is equal to * 3/4)) if enemy is weak
+  cmp enemyWeak,0
+  jle CheckPlayerVuln
+  imul eax, 3 ; Multiply by 3
+  shr eax, 2 ; divide by 2^2 (4)
+
+ CheckPlayerVuln:
+  ; +50% more damage if player is vulnerable
+  cmp playerVulnerable, 0
+  jle ApplyBlockToPlayer
+  imul eax, 3	;Multiply by 3
+  shr eax,1		; divide by 2
  ExecEnemyDefend:
+
 
  ExecEnemyBuff:
 
