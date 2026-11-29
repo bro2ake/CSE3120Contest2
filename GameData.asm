@@ -55,6 +55,11 @@ INCLUDE GameData.inc
  strDraftTitle		BYTE "=== PRE-RUN DRAFT: SELECT 2 OF THE 5 RANDOM SYSTEM MODULES ===",0
  strPickedTag		BYTE "  [ADDED]",0
 
+ ; Starting Card Descriptions
+ strCat01        BYTE "STRIKE         (1E) - Deal 6 DMG", 0
+ strCat02        BYTE "DEFEND         (1E) - Gain 5 Block", 0
+ strCat03        BYTE "BASH           (2E) - Deal 8 DMG + 2 Vulnerable", 0
+
  ;20 descriptions of the cards defined in GameData.inc
  strCat04        BYTE "OVERCLOCK      (1E) - Draw 2 cards", 0
  strCat05        BYTE "FIREWALL       (2E) - Gain 12 Block, Draw 1", 0
@@ -78,6 +83,13 @@ INCLUDE GameData.inc
  strCat23        BYTE "HARD REBOOT    (2E) - Gain 12 Block, Heal 4 HP", 0
 
  catalogStrTable DWORD OFFSET strCat04, OFFSET strCat05, OFFSET strCat06, OFFSET strCat07, OFFSET strCat08
+                DWORD OFFSET strCat09, OFFSET strCat10, OFFSET strCat11, OFFSET strCat12, OFFSET strCat13
+                DWORD OFFSET strCat14, OFFSET strCat15, OFFSET strCat16, OFFSET strCat17, OFFSET strCat18
+                DWORD OFFSET strCat19, OFFSET strCat20, OFFSET strCat21, OFFSET strCat22, OFFSET strCat23
+
+;All 23-card string table.
+allCardStrTable DWORD OFFSET strCat01, OFFSET strCat02, OFFSET strCat03
+                DWORD OFFSET strCat04, OFFSET strCat05, OFFSET strCat06, OFFSET strCat07, OFFSET strCat08
                 DWORD OFFSET strCat09, OFFSET strCat10, OFFSET strCat11, OFFSET strCat12, OFFSET strCat13
                 DWORD OFFSET strCat14, OFFSET strCat15, OFFSET strCat16, OFFSET strCat17, OFFSET strCat18
                 DWORD OFFSET strCat19, OFFSET strCat20, OFFSET strCat21, OFFSET strCat22, OFFSET strCat23
