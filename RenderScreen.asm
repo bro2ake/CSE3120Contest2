@@ -321,6 +321,22 @@ RenderTitle PROC USES edx
    je  PrintAtkIntent
    cmp eax, INTENT_DEFEND
    je  PrintDefIntent
+   mov edx, OFFSET strIntentBuff
+
+   call WriteString
+   mov eax, enemyIntentVal
+   call WriteDec
+   mov edx, OFFSET strIntentStrEnd
+   call WriteString
+   jmp DrawDivider1
+  
+  PrintAtkIntent:
+   mov edx, OFFSET strIntentAtk
+   call WriteString
+   mov eax, enemyIntentVal
+   add eax, enemyStrength          ; Show effective incoming attack including Strength
+   call WriteDec
+   jmp DrawDivider1
 
 
 
