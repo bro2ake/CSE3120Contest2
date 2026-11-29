@@ -410,6 +410,18 @@ RenderTitle PROC USES edx
    call WriteString
    mov eax, maxEnergy
    call WriteDec
+
+   ;Draws the discard and hand pile tags
+   mov eax, lightGray + (black * 16)
+   call SetTextColor
+   mov edx, OFFSET strPileTag
+   call WriteString
+   mov eax, drawCount
+   call WriteDec
+   mov edx, OFFSET strDiscardTag
+   call WriteString
+   mov eax, discardCount
+   call WriteDec
    
 
 
