@@ -149,4 +149,18 @@ DraftStartingCards PROC USES eax ebx ecx edx esi edi
  je DraftMouse
  jmp DraftInputLoop
 
+ DraftKey:
+
+ DraftMouse:
+
+ SelectDraftSlot:
+
+ DoneDraft:
+  mov eax, 450
+  call Delay
+  mov eax, lightGray + (black * 16)
+  call SetTextColor
+  call Clrscr
+  ret
+ DraftStartingCards ENP
 END
