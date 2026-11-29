@@ -348,6 +348,23 @@ RenderTitle PROC USES edx
    call WriteString
 
    ;Player HP, Block, Energy and Pile Counts on Rows 9 and 10
+   mov dl, 4
+   mov dh, 9
+   call Gotoxy
+   mov eax, lighGreen + (black*16)
+   call SetTextColor
+   mov edx, OFFSET strPlayerLabel
+   call WriteString
+   mov eax, playerHP
+   call WreiteDec
+   mov edx, OFFSET strHpSep
+   call WriteString
+   mov eax, playerMaxHP
+   call WriteDec
+   mov edx, OFFSET strHpTag
+   call WriteString
+   mov eax, playerBlock
+   call WriteDec
 
 
 
