@@ -30,7 +30,7 @@ PlayCard PROC USES eax ebx ecx edx esi edi
 
  movzx ecx, cardCostTable[ebx-1]	; ecx is energy cost
  cmp playerEnergy, ecx
- jl DonePlayerCard					; Not enough energy, ignore play
+ jl DonePlayCard					; Not enough energy, ignore play
 
  sub PlayerEnergy, ecx				; deduct energy of card played
  mov edi, esi						;remove card from handPile by shifting subsequence cards left.
@@ -110,7 +110,7 @@ PlayCard PROC USES eax ebx ecx edx esi edi
 
  Eff_MemLeak:		; Decrease enemy strength by 2
   sub enemyStrength,2
-  jmp OnePlayCard
+  jmp DonePlayCard
 
  Eff_ThreadPool:	; Deal 5 Damage to enemy twice
   mov eax, 5
@@ -138,12 +138,12 @@ PlayCard PROC USES eax ebx ecx edx esi edi
   call DrawOneCard
   jmp DonePlayCard
 
- Eff_KernelPanic:	; Deal 26 Damage
+ Eff_KernelPanic::	; Deal 26 Damage
   mov eax, 26
   call DealDamageToEnemy
   jmp DonePlayCard
 
- Eff_HotPatch:		; Heal 6 HP
+ Eff_HotPatch::		; Heal 6 HP
   add playerHP, 6
   mov eax, playerMaxHP
   cmp playerHP, eax
@@ -151,42 +151,42 @@ PlayCard PROC USES eax ebx ecx edx esi edi
   mov playerHP, eax
   jmp DonePlayCard
 
- Eff_GarbageColl:	; Gain 8 Block, Draw One card
+ Eff_GarbageColl::	; Gain 8 Block, Draw One card
   mov eax, 8
   call GainPlayerBlock
   jmp DonePlayCard
 
- Eff_InlineASM:		; Add One energy
+ Eff_InlineASM::		; Add One energy
   inc playerEnergy
   jmp DonePlayCard
 
- Eff_BranchPred:	; Deal 8 damage, draw one card
+ Eff_BranchPred::	; Deal 8 damage, draw one card
   mov eax, 8
   call DealDamageToEnemy
   call DrawOneCard
   jmp DonePlayCard
 
- Eff_PipelineFlush:	;Deal 14 Damage, then apply Weak
+ Eff_PipelineFlush::	;Deal 14 Damage, then apply Weak
   mov eax, 14
   call DealDamageToEnemy
   inc enemyWeak
   jmp DonePlayCard
 
- Eff_Rootkit:		; Add 2 Strength to Player
-  add okayerStrength, 2
+ Eff_Rootkit::		; Add 2 Strength to Player
+  add playerStrength, 2
   jmp DonePlayCard
 
- Eff_Sandbox:		; Gain 15 Block
+ Eff_Sandbox::		; Gain 15 Block
   mov eax, 15
   call GainPlayerBlock
   jmp DonePlayCard
 
- Eff_SysCall:		; Deal 8 Damage
+ Eff_SysCall::		; Deal 8 Damage
   mov eax,9
   call DealDamageToEnemy
   jmp DonePlayCard
 
- Eff_Reboot:		; Gain 12 Block, Heal 4
+ Eff_Reboot::		; Gain 12 Block, Heal 4
  mov eax, 12
  call GainPlayerBlock
  add playerHP, 4
@@ -226,7 +226,7 @@ DealDamageToEnemy PROC USES eax ebx	;Takes in EAX as input
  ApplyEnemyBlock:
   mov ebx, enemyBlock
   cmp ebx, eax
-  jge EnemyBlockAll
+  jge EnemyBlockedAll
 
   sub eax, ebx
   mov enemyBlock, 0
