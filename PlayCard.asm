@@ -79,6 +79,17 @@ PlayCard PROC USES eax ebx ecx edx esi edi
   add enemyVulnerable, 2
   jmp DonePlayCard
 
+ ; Draftable card catalog
+ Eff_Overclock:		; Draw 2 cards
+  call DrawOneCard
+  call DrawOneCard
+  jmp DonePlayCard
+
+ Eff_Fire_wall:		; Gain 12 block, draw 1 card
+  mov eax, 10
+  call GainPlayerBlock
+  call DrawOneCard
+  jmp DonePlayCard
 
  DonePlayCard:
   ret
