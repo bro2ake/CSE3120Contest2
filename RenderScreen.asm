@@ -396,6 +396,20 @@ RenderTitle PROC USES edx
    call WriteString
 
   DrawEnergyAndPiles:       ; Drawn on Row 10
+  ;Draws energy
+   mov dl, 4
+   mov dh, 10
+   call Gotoxy
+   mov eax, lightCyan + (black * 16)
+   call SetTextColor
+   mov edx, OFFSET strEnergyTag
+   call WriteString
+   mov eax, playerEnergy
+   call WriteDec
+   mov edx, OFFSET strHpSep
+   call WriteString
+   mov eax, maxEnergy
+   call WriteDec
    
 
 
