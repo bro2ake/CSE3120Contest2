@@ -181,6 +181,21 @@ PlayCard PROC USES eax ebx ecx edx esi edi
   call GainPlayerBlock
   jmp DonePlayCard
 
+ Eff_SysCall:		; Deal 8 Damage
+  mov eax,9
+  call DealDamageToEnemy
+  jmp DonePlayCard
+
+ Eff_Reboot:		; Gain 12 Block, Heal 4
+ mov eax, 12
+ call GainPlayerBlock
+ add playerHP, 4
+ mov eax, playerMaxHP
+ cmp playerHP, eax
+ jle DonePlayCard
+ mov playerHP, eax
+ jmp DonePlayCard
+
  DonePlayCard:
   ret
 PlayCard ENDP
