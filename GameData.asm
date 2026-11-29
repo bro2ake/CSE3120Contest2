@@ -22,13 +22,18 @@ INCLUDE GameData.inc
  playerEnergy		DWORD	3
  playerBlock		DWORD	0
  playerStrength		DWORD	0
+ playerVulnerable   DWORD   0
+ playerWeak         DWORD   0
 
 ; Enemy Stats
  enemyMaxHP			DWORD	45
  enemyHP			DWORD	45
  enemyBlock			DWORD	0
- enemyIntentType	DWORD	0
+ enemyIntentType	DWORD	INTENT_ATTACK
  enemyIntentVal		DWORD	0
+ enemyStrength      DWORD   0
+ enemyWeak          DWORD   0
+ enemyTurnIndex     DWORD   0
 
 ; Card Piles
  masterDeck			BYTE	40 DUP(0)
