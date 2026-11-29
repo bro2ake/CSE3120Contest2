@@ -38,7 +38,7 @@ INCLUDE GameData.inc
  
  strEnemy1       BYTE "FIREWALL SENTRY (Stage 1)", 0
  strEnemy2       BYTE "KERNEL DAEMON (Stage 2)", 0
- strEnemy3       BYTE "ROOT SUPERVISOR (Stage 3 Boss)", 0
+ strEnemy3       BYTE "ASSEMBLY OF GOD (Stage 3 Boss)", 0
 
  enemyNameTable  DWORD OFFSET strEnemy1, OFFSET strEnemy2, OFFSET strEnemy3
  enemyNamePtr    DWORD OFFSET strEnemy1
