@@ -470,8 +470,20 @@ RenderTitle PROC USES edx
 
    inc ebx
    jmp DrawHandLoop
+  
+  DrawEndTurnButton:
+   ;Draw end turn button at Row Y = 22, x = 60 through 75
+   mov dl, 60
+   mov dh, 22
+   call Gotoxy
+   mov eax, black + (yellow * 16)
+   call SetTextColor
+   mov edx, OFFSET strEndTurnBtn
+   call WriteString
 
-
-  ret
+   ;Reset default text color
+   mov eax, lightGray + (black * 16)
+   call SetTextColor
+   ret
 RenderCombat ENDP
 END
