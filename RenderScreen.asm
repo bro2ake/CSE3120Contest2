@@ -288,8 +288,24 @@ RenderTitle PROC USES edx
   call WriteString
 
   CheckEnemyVulnUI:
-   
+   cmp enemyVulnerable, 0
+   jle CheckEnemyWeakUI
+   mov edx, OFFSET strStatusVuln
+   call WriteString
+   mov eax, enemyVulnerable
+   call WriteDec
+   mov edx, OFFSET strBracketEnd
+   call WriteString
+
   CheckEnemyWeakUI:
+   cmp enemyWeak, 0
+   jle DrawEnemyIntent
+   mov edx, OFFSET strStatusWeak
+   call WriteString
+   mov eax, enemyWeak
+   call WriteDec
+   mov edx, OFFSET, strBracketEnd
+   call WriteString
    
 
 
