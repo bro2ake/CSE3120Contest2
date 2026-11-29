@@ -1,6 +1,4 @@
-.386
-.model flat, stdcall
-option casemap:none
+
 INCLUDE Irvine32.inc
 INCLUDE GameData.inc
 
@@ -27,7 +25,7 @@ InitNewRun PROC USES eax ecx esi
   inc esi
   loop AddStrikes
 
-  moc ecx,4
+  mov ecx,4
  AddDefends:
   mov masterDeck[esi], CARD_DEFEND
   inc esi
@@ -35,10 +33,11 @@ InitNewRun PROC USES eax ecx esi
 
   call RollDraftPool		;choose 5 unique cards for picking
   call DraftStartingCards	;select 2 of the cards and add them to player hand.
-
+  
+  ret
 InitNewRun ENDP
 ; shuffle catalog pool to pick 5 distinct cards.
-RollDraftPool PROC USES eax, ebx, ecx, edx, esi
+RollDraftPool PROC USES eax ebx ecx edx esi
 
 ; reseed catalog pool so repeated runs are clean.
  xor esi, esi
@@ -103,7 +102,7 @@ DraftStartingCards PROC USES eax ebx ecx edx esi edi
   call Gotoxy
 
   cmp draftSelected[ebx],1
-  je PickedRowColor
+  je PickedRowColors
   mov eax, white + (black*16)
   jmp SetRowColor
  PickedRowColors:
@@ -168,7 +167,7 @@ DraftStartingCards PROC USES eax ebx ecx edx esi edi
  ; If key press was mouse, record where it is.
   cmp (MOUSE_EVENT_RECORD PTR [esi]).dwEventFlags, 0
   jne DraftInputLoop
-  test (MOUSE_EVENT_RECORD PTR [esi]).dwMousePosition
+  test (MOUSE_EVENT_RECORD PTR [esi]).dwMousePosition, 0001h
   shr eax, 16
   cmp eax, 5
   jl DraftInputLoop
@@ -198,5 +197,5 @@ DraftStartingCards PROC USES eax ebx ecx edx esi edi
   call SetTextColor
   call Clrscr
   ret
- DraftStartingCards ENP
+ DraftStartingCards ENDP
 END
