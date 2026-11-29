@@ -91,6 +91,23 @@ PlayCard PROC USES eax ebx ecx edx esi edi
   call DrawOneCard
   jmp DonePlayCard
 
+ Eff_ZeroDay:		; Deal 10 Damage, then apply 2 vulnerable
+  mov eax,10
+  call DealDamageToEnemy
+  add enemyVulnerable, 2
+  jmp DonePlayCard
+ 
+ Eff_CacheHit:		; Deal 4 Damage, Draw One card
+  mov eax, 4
+  call DealDamageToEnemy
+  call DrawOneCard
+  jmp DonePlayCard
+ 
+ Eff_CoreDump:		; Deal 18 Damage
+  mov eax, 18
+  call DealDamageToEnemy
+  jmp DonePlayCard
+
  DonePlayCard:
   ret
 PlayCard ENDP
