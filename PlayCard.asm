@@ -14,4 +14,13 @@ cardJumpTable   DWORD OFFSET Eff_Strike, OFFSET Eff_Defend, OFFSET Eff_Bash
                 DWORD OFFSET Eff_MemLeak, OFFSET Eff_ThreadPool, OFFSET Eff_Deadlock, OFFSET Eff_StackSmash, OFFSET Eff_BitShift
                 DWORD OFFSET Eff_KernelPanic, OFFSET Eff_HotPatch, OFFSET Eff_GarbageColl, OFFSET Eff_InlineASM, OFFSET Eff_BranchPred
                 DWORD OFFSET Eff_PipelineFlush, OFFSET Eff_Rootkit, OFFSET Eff_Sandbox, OFFSET Eff_Syscall, OFFSET Eff_Reboot
+
+.code
+PlayCard PROC USES eax ebx ecx edx esi edi
+ ; takes eax in as input where it equals the hand slot / card played.
+ mov esi, eax		; ESI is hand slot index
+ cmp esi, handCount
+ jge DonePlayCard
+
+PlayCard ENDP
 END
