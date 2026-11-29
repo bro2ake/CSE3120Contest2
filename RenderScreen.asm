@@ -233,4 +233,18 @@ RenderTitle PROC USES edx
 
  ret
  RenderTitle ENDP
+
+ RenderCombat PROC USES eax ebx ecx edx esi
+  call Clrscr
+
+  ; Top Stage Banner on Row 1
+
+  ; Enemy Name, HP, Block & Statuses on Rows 3,4
+
+  ;Enemy Next Intent on Row 5
+
+
+
+  ret
+RenderCombat ENDP
 END
