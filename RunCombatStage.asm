@@ -23,7 +23,16 @@ ActionLoop:
  jmp ActionLoop
 
 HandleCombatKey:
- 
+ cmp (KEY_EVENT_RECORD PTR [esi]).bKeyDown, 0
+ je ActionLoop
+
+ movzx eax, (KEY_EVENT_RECORD PTR [esi]).wVirtualKeyCode
+
+ cmp eax, 'E'	;'E' or SPACE ends the players turn
+ je DoEndTurn
+ cmp eax, 20h	;SPACEBAR
+ je DoEndTurn
+
 HandleCombatMouse:
  cmp (MOUSE_EVENT_RECORD PTR [esi]).dwEventFlags, 0
  jne ActionLoop
