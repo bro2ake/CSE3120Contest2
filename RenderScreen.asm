@@ -287,7 +287,7 @@ RenderTitle PROC USES edx
   mov edx, OFFSET strBracketEnd
   call WriteString
 
-  CheckEnemyVulnUI:
+  CheckEnemyVulnUI:     ;Checks in enemy is vuln, if so draws it, if not, skips
    cmp enemyVulnerable, 0
    jle CheckEnemyWeakUI
    mov edx, OFFSET strStatusVuln
@@ -297,7 +297,7 @@ RenderTitle PROC USES edx
    mov edx, OFFSET strBracketEnd
    call WriteString
 
-  CheckEnemyWeakUI:
+  CheckEnemyWeakUI:     ;Checks in enemy is weak, if so draws it, if not, skips
    cmp enemyWeak, 0
    jle DrawEnemyIntent
    mov edx, OFFSET strStatusWeak
@@ -375,7 +375,7 @@ RenderTitle PROC USES edx
    mov edx, OFFSET strBracketEnd
    call WriteString
 
-  CheckPlayerVulnUI:
+  CheckPlayerVulnUI:    ;Checks in player is vuln, if so draws it, if not, skips
    cmp PlayerVulnerable, 0
    jle CheckPlayerWeakUI
    mov edx, OFFSET strStatusVuln
@@ -385,7 +385,7 @@ RenderTitle PROC USES edx
    mov edx, OFFSET strBracketEnd
    call WriteString
 
-  CheckPlayerWeakUI:
+  CheckPlayerWeakUI:    ;Checks in player is weak, if so draws it, if not, skips
    cmp PlayerWeak,0
    jle DrawEnergyAndPiles
    mov edx, OFFSET strStatusWeak
@@ -396,7 +396,7 @@ RenderTitle PROC USES edx
    call WriteString
 
   DrawEnergyAndPiles:       ; Drawn on Row 10
-
+   
 
 
   ret
