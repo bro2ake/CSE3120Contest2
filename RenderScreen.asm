@@ -375,6 +375,19 @@ RenderTitle PROC USES edx
    mov edx, OFFSET strBracketEnd
    call WriteString
 
+  CheckPlayerVulnUI:
+   cmp PlayerVulnerable, 0
+   jle CheckPlayerWeakUI
+   mov edx, OFFSET strStatusVuln
+   call WriteString
+   mov eax, playerVulnerable
+   call WriteDec
+   mov edx, OFFSET strBracketEnd
+   call WriteString
+  CheckPlayerWeakUI:
+
+  DrawEnergyAndPiles:       ; Drawn on Row 10
+
 
 
   ret
