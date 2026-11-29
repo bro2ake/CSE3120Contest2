@@ -32,10 +32,21 @@ InitStage PROC USES eax ecx esi
  jmp SetupStage3
 
  SetupStage1:
+ ;The Mantissa, (45 HP, opens with 8 DMG attack)
+ mov enemyMaxHP, 45
+ mov enemyHP, 45
+ mov enemyIntentType, INTENT_ATTACK
+ mov enemyIntentVal, 8
+ jmp CopyMasterToDraw
 
  SetupStage2:
 
  SetupStage3:
 
+ CopyMasterToDraw:
+ ; copies the master deck into the draw pile.
+ mov ecx, masterDeckCount
+ mov drawCount,ecx
+ xor esi, esi
 InitStage ENDP
 END
