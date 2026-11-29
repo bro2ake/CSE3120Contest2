@@ -33,6 +33,20 @@ HandleCombatKey:
  cmp eax, 20h	;SPACEBAR
  je DoEndTurn
 
+ mov al, (KEY_EVENT_RECORD PTR [esi]).uChar.AsciiChar	;keys '1' through '9' are for playing card hands slots.
+ cmp al, '1'
+ jl ActionLoop
+ cmp al,'9'
+ jg ActionLoop
+
+ sub al, '1'
+ movzx eax, al
+ cmp eax, handCount
+ jge ActionLoop
+
+ ;call PlayCard
+ jmp ActionLoop
+
 HandleCombatMouse:
  cmp (MOUSE_EVENT_RECORD PTR [esi]).dwEventFlags, 0
  jne ActionLoop
@@ -51,19 +65,7 @@ HandleCombatMouse:
  jg CheckHandClick
  jmp DoEndTurn
 
- mov al, (KEY_EVENT_RECORD PTR [esi]).uChar.AsciiChar	;keys '1' through '9' are for playing card hands slots.
- cmp al, '1'
- jl ActionLoop
- cmp al,'9'
- jg ActionLoop
-
- sub al, '1'
- movzx eax, al
- cmp eax, handCount
- jge ActionLoop
-
- ;call PlayCard
- jmp ActionLoop
+ 
 
 CheckHandClick:
 
