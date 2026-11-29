@@ -32,6 +32,7 @@ DRAFT_PICKS_MAX     EQU 2
 ; Intent Constants 
 INTENT_ATTACK     EQU 1
 INTENT_DEFEND     EQU 2
+INTENT_BUFF		  EQU 3
 
 ; Procedure Prototypes
 InitNewRun        PROTO
@@ -40,6 +41,8 @@ StartTurn         PROTO
 PlayCard          PROTO
 EndTurn           PROTO
 RenderScreen      PROTO
+ShuffleDrawPile	  PROTO
+DrawOneCard		  PROTO
 
 ; --- Shared Global Variables (defined in gamedata.asm) ---
 
@@ -53,12 +56,19 @@ EXTERNDEF maxEnergy:DWORD
 EXTERNDEF playerEnergy:DWORD
 EXTERNDEF playerBlock:DWORD
 EXTERNDEF playerStrength:DWORD
+EXTERNDEF playerVulnerable:DWORD
+EXTERNDEF playerWeak:DWORD
 
 EXTERNDEF enemyMaxHP:DWORD
 EXTERNDEF enemyHP:DWORD
 EXTERNDEF enemyBlock:DWORD
 EXTERNDEF enemyIntentType:DWORD
 EXTERNDEF enemyIntentVal:DWORD
+EXTERNDEF enemyBlock:DWORD
+EXTERNDEF enemyStrength:DWORD
+EXTERNDEF enemyVulnerable:DWORD
+EXTERNDEF enemyWeak:DWORD
+EXTERNDEF enemyTurnIndex:DWORD
 
 EXTERNDEF masterDeck:BYTE
 EXTERNDEF masterDeckCount:DWORD
