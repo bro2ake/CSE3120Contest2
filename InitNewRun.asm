@@ -142,7 +142,7 @@ DraftStartingCards PROC USES eax ebx ecx edx esi edi
 
  INVOKE ReadConsoleInputA, hStdIn, ADDR inputRec, 1, ADDR eventsRead
  lea esi, inputRec.Event
-
+ ;check which kind of key press it is (mouse or keyboard)
  cmp inputRec.EventType, KEY_EVENT
  je DraftKey
  cmp inputRec.EventType, MOUSE_EVENT
@@ -150,7 +150,15 @@ DraftStartingCards PROC USES eax ebx ecx edx esi edi
  jmp DraftInputLoop
 
  DraftKey:
+  cmp (KEY_EVENT_RECORD PTR [esi]).bKeyDown, 0
+  je DraftInputLoop
 
+  mov al, (KEY_EVENT_RECORD PTR [esi]).uChar.AsciiChar
+  ;Check if value is within bounds of 1-5
+  cmp al, '1'
+  jl DraftInputLoop
+  cmp al, '5'
+  jg DraftInputLoop
  DraftMouse:
 
  SelectDraftSlot:
