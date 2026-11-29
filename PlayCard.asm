@@ -33,6 +33,20 @@ PlayCard PROC USES eax ebx ecx edx esi edi
  jl DonePlayerCard					; Not enough energy, ignore play
 
  sub PlayerEnergy, ecx				; deduct energy of card played
+ mov edi, esi						;remove card from handPile by shifting subsequence cards left.
+
+ ShiftHandLoop:
+  mov eax, edi
+  inc eax
+  cmp eax, handCount
+  jge FinishHandRemove
+  mov dl, handPile[eax]
+  mov handPile[edi], dl
+  inc edi
+  jmp ShiftHandLoop
+
+ FinishHandRemove:
+  
 
  DonePlayCard:
   ret
