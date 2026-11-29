@@ -90,6 +90,20 @@ EndTurn PROC USES eax ebx ecx edx esi
   cmp enemyWeak,0
   jle QueueNextIntent
   dec enemyWeak
+ 
+ QueueNextIntent:
+  inc enemyTurnIndex
+  mov eax, currentStage
+  cmp eax,0
+  je AIStage0
+  cmp eax,1
+  je AIStage1
+  jmp AIStage2
 
+  AIStage0:	;Firewall Sentry: alternates between Attack 8 -> Attack 11 -> Defend 6
+
+  AIStage1: ;Kernel Daemon: alternates between Defend 12 -> Attack 14 -> Buff +2 Strength
+
+  AIStage2: ;Assembly of God: alternates between Attack 14 -> Buff +3 Strength -> Heavy Attack 20
 EndTurn ENDP
 END
