@@ -384,7 +384,16 @@ RenderTitle PROC USES edx
    call WriteDec
    mov edx, OFFSET strBracketEnd
    call WriteString
+
   CheckPlayerWeakUI:
+   cmp PlayerWeak,0
+   jle DrawEnergyAndPiles
+   mov edx, OFFSET strStatusWeak
+   call WriteString
+   mov eax, playerWeak
+   call WriteDec
+   mov edx, OFFSET strBracketEnd
+   call WriteString
 
   DrawEnergyAndPiles:       ; Drawn on Row 10
 
