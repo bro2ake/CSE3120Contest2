@@ -452,7 +452,24 @@ RenderTitle PROC USES edx
   CardUnaffordable:
    mov eax, darkGray + (black * 16)
   ApplyCardColor:
-   
+   call SetTextColor
+   ; Print the card number [1] through [9]
+   mov al, '['
+   call WriteChar
+   mov eax, ebx
+   inc eax
+   call WriteDec
+   mov al, ']'
+   call WriteChar
+   mov al, ' '
+   call WriteChar
+
+   ;Print card description via the table
+   mov edx, allCardStrTable[esi * 4 - 4]
+   call WriteString
+
+   inc ebx
+   jmp DrawHandLoop
 
 
   ret
