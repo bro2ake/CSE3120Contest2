@@ -22,5 +22,19 @@ PlayCard PROC USES eax ebx ecx edx esi edi
  cmp esi, handCount
  jge DonePlayCard
 
+ movzx ebx, handPile[esi]	; ebx = Card ID (1...23)
+ cmp ebx, 1
+ jl DonePlayCard
+ cmp ebx, 23
+ jg DonePlayCard
+
+ movzx ecx, cardCostTable[ebx-1]	; ecx is energy cost
+ cmp playerEnergy, ecx
+ jl DonePlayerCard					; Not enough energy, ignore play
+
+ sub PlayerEnergy, ecx				; deduct energy of card played
+
+ DonePlayCard:
+  ret
 PlayCard ENDP
 END
