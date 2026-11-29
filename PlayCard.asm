@@ -108,6 +108,23 @@ PlayCard PROC USES eax ebx ecx edx esi edi
   call DealDamageToEnemy
   jmp DonePlayCard
 
+ Eff_MemLeak:		; Decrease enemy strength by 2
+  sub enemyStrength,2
+  jmp OnePlayCard
+
+ Eff_ThreadPool:	; Deal 5 Damage to enemy twice
+  mov eax, 5
+  call DealDamageToEnemy
+  mov eax, 5
+  call DealDamageToEnemy
+  jmp DonePlayCard
+
+ Eff_Deadlock:		; Gain 10 Block, inflict 2 weakness to enemy
+  mov eax, 10
+  call GainPlayerBlock
+  add enemyWeak, 2
+  jmp DonePlayCard
+
  DonePlayCard:
   ret
 PlayCard ENDP
