@@ -47,6 +47,23 @@ EndTurn PROC USES eax ebx ecx edx esi
   jle ApplyBlockToPlayer
   imul eax, 3	;Multiply by 3
   shr eax,1		; divide by 2
+ 
+ ApplyBlockToPlayer:
+  mov ebx, playerBlock
+  cmp ebx, eax
+  jge BlockAbsorbedAll	;no real damage taken
+
+  sub eax, ebx
+  mov playerBlock,0
+  sub playerHP, eax
+  jge TickStatuses	;If still alive move to next section
+  mov playerHP,0	; If not alive, move playerHP to 0
+  jmp TickStatuses
+
+ BlockAbsorbedAll:
+  sub playerBlock, eax
+  jmp TickStatuses
+
  ExecEnemyDefend:
 
 
