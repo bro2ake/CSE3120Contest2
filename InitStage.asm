@@ -60,5 +60,17 @@ InitStage PROC USES eax ecx esi
  mov ecx, masterDeckCount
  mov drawCount,ecx
  xor esi, esi
+
+ CopyLoop:
+  cmp esi, ecx
+  jge DoShuffle
+  mov al, masterDeck[esi]
+  mov drawPile[esi]
+  inc esi
+  jmp CopyLoop
+
+ DoShuffle:
+  call ShuffleDrawPile
+  ret
 InitStage ENDP
 END
