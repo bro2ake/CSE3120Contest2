@@ -64,10 +64,17 @@ EndTurn PROC USES eax ebx ecx edx esi
   sub playerBlock, eax
   jmp TickStatuses
 
- ExecEnemyDefend:
-
+ ExecEnemyDefend:	;add block to enemy for next turn
+  mov eax, enemyIntentVal
+  add enemyBlock,eax
+  jmp TickStatuses
 
  ExecEnemyBuff:
+  mov eax, enemyIntentVal
+  add enemyStrength, eax
+
+ TickStatuses:
+  
 
 EndTurn ENDP
 END
