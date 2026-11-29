@@ -55,6 +55,16 @@ strStatusVuln   BYTE " [VULN ", 0
 strStatusWeak   BYTE " [WEAK ", 0
 strBracketEnd   BYTE "]", 0
 
+strHandHeader   BYTE "--- YOUR HAND (Press [1]-[9] or Click Card) ---", 0
+strEndTurnBtn   BYTE "[ END TURN (E) ]", 0
+strDivider      BYTE "----------------------------------------------------------------------------", 0
+
+;Cost Table for UI 
+uiCostTable     BYTE 1, 1, 2
+                BYTE 1, 2, 1, 0, 2
+                BYTE 1, 1, 2, 1, 0
+                BYTE 3, 1, 1, 0, 1
+                BYTE 2, 1, 2, 1, 2
 .code
 RenderTitle PROC USES edx
  mov eax, lightGray + (black * 16) ;set background black with light gray text
