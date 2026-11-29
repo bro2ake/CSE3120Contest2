@@ -151,6 +151,21 @@ PlayCard PROC USES eax ebx ecx edx esi edi
   mov playerHP, eax
   jmp DonePlayCard
 
+ Eff_GarbageColl:	; Gain 8 Block, Draw One card
+  mov eax, 8
+  call GainPlayerBlock
+  jmp DonePlayCard
+
+ Eff_InlineASM:		; Add One energy
+  inc playerEnergy
+  jmp DonePlayCard
+
+ Eff_BranchPred:
+  mov eax, 8
+  call DealDamageToEnemy
+  call DrawOneCard
+  jmp DonePlayCard
+
  DonePlayCard:
   ret
 PlayCard ENDP
