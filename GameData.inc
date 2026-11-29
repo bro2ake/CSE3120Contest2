@@ -43,6 +43,10 @@ EndTurn           PROTO
 RenderScreen      PROTO
 ShuffleDrawPile	  PROTO
 DrawOneCard		  PROTO
+RunCombatStage	  PROTO
+RenderCombat	  PROTO
+PlayCard		  PROTO
+EndTurn			  PROTO
 
 ; --- Shared Global Variables (defined in gamedata.asm) ---
 
