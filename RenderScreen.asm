@@ -366,6 +366,15 @@ RenderTitle PROC USES edx
    mov eax, playerBlock
    call WriteDec
 
+   cmp playerStrength,0
+   jle CheckPlayerVulnUI
+   mov edx, OFFSET strStatusStr
+   call WriteString
+   mov eax, playerStrength
+   call WriteDec
+   mov edx, OFFSET strBracketEnd
+   call WriteString
+
 
 
   ret
