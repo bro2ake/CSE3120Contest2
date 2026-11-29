@@ -199,4 +199,14 @@ PlayCard PROC USES eax ebx ecx edx esi edi
  DonePlayCard:
   ret
 PlayCard ENDP
+
+GainPlayerBlock PROC
+ add playerBlock, eax
+ ret
+GainPlayerBlock ENDP
+
+DealDamageToEnemy PROC USES eax ebx
+ 
+ ret
+DealDamageToEnemy ENDP
 END
