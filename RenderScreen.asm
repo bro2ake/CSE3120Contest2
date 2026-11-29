@@ -261,6 +261,22 @@ RenderTitle PROC USES edx
   mov edx, enemyNamePtr
   call WriteString
 
+  mov dl, 4
+  mov dh, 4
+  call Gotoxy
+  mov eax, white + (black * 16)
+  calll SetTextColor
+  mov eax, enemyHP
+  call WriteDec
+  mov edx, OFFSET strHpSep
+  call WriteString
+  mov eax, enemyMaxHP
+  call WriteDec
+  mov edx, OFFSET strHPTag
+  call WriteString
+  mov eax, enemyBlock
+  call WriteDec
+
   ;Enemy Next Intent on Row 5
 
 
