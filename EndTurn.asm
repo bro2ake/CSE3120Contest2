@@ -74,7 +74,22 @@ EndTurn PROC USES eax ebx ecx edx esi
   add enemyStrength, eax
 
  TickStatuses:
-  
+  ; decrement vulnerable and weakness counters at end of turn
+  cmp playerVulnerable,0
+  jle Skip1
+  dec playerVulnerable
+ Skip1:
+  cmp playerWeak,9
+  jle Skip2
+  dec playerWeak
+ Skip2:
+  cmp enemyVulnerable,0
+  jle Skip3
+  dec enemyVulnerable
+ Skip3:
+  cmp enemyWeak,0
+  jle QueueNextIntent
+  dec enemyWeak
 
 EndTurn ENDP
 END
