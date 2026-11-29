@@ -177,7 +177,19 @@ DraftStartingCards PROC USES eax ebx ecx edx esi edi
 
   sub eax, 5
   mov ebx, eax
+
  SelectDraftSlot:
+ cmp draftSelected[ebx],1
+ je DraftInputLoop
+
+ mov draftSelected[ebx],1
+ mov al, draftChoices[ebx]
+ mov edi, masterDeckCount
+ mov masterDeck[edi], al
+ mov edi, masterDeckCount
+ dec picksRemaining
+
+ jmp RedrawDraft
 
  DoneDraft:
   mov eax, 450
