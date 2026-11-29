@@ -73,4 +73,16 @@ InitStage PROC USES eax ecx esi
   call ShuffleDrawPile
   ret
 InitStage ENDP
+
+ShuffleDrawPile PROC USES eax ebx ecx edx
+ mov ecx, drawCount
+ cmp ecx, 1
+ jle DoneShuffle	;nothing to shuffle if there are only 0 or 1 cards
+
+ dec ecx
+ ShuffleLoop:
+
+ DoneShuffle:
+  ret
+ShuffleDrawPile ENDP
 END
