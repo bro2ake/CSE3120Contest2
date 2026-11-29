@@ -25,9 +25,9 @@ InitStage PROC USES eax ecx esi
 
  ; Configure stage specific stats
  mov eax, currentStage
- cmp eax,1
+ cmp eax,0
  je SetupStage1
- cmp eax,2
+ cmp eax,1
  je SetupStage2
  jmp SetupStage3
 
