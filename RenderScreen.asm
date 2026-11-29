@@ -278,6 +278,19 @@ RenderTitle PROC USES edx
   call WriteDec
 
   ;Enemy Next Intent on Row 5
+  cmp EnemyStrenght, 0
+  je CheckEnemyVulnUI
+  mov edx, OFFSET strStatusStr
+  call WriteString
+  mov eax, enemyStrength
+  call WriteDec
+  mov edx, OFFSET strBracketEnd
+  call WriteString
+
+  CheckEnemyVulnUI:
+   
+  CheckEnemyWeakUI:
+   
 
 
 
