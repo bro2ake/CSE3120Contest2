@@ -5,6 +5,11 @@ INCLUDE Irvine32.inc
 INCLUDE GameData.inc
 
 .data
+; Win32 Console Input Variables
+ hStdIn DWORD ?
+ inputRec INPUT_RECORD <>
+ eventsRead DWORD ?
+
 ; Run and Stage Stats
  currentStage		DWORD	1
  gameOverFlag		BYTE	0
