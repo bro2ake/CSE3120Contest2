@@ -73,6 +73,7 @@ EXTERNDEF enemyStrength:DWORD
 EXTERNDEF enemyVulnerable:DWORD
 EXTERNDEF enemyWeak:DWORD
 EXTERNDEF enemyTurnIndex:DWORD
+EXTERNDEF enemyNamePtr:DWORD
 
 EXTERNDEF masterDeck:BYTE
 EXTERNDEF masterDeckCount:DWORD
