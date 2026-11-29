@@ -87,7 +87,7 @@ ShuffleDrawPile PROC USES eax ebx ecx edx
   mov eax, ecx
   inc eax			;upper bound eax+1
   call RandomRannge
-
+  ; https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle 
   ;swap drawPile[ecx] and drawPile[eax]
   mov bl, drawPile[ecx]
   mov dl, drawPile[eax]
