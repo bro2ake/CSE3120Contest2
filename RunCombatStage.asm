@@ -88,7 +88,7 @@ DoEndTurn:
 CombatWon:
  call RenderCombat
  mov eax, 400
- calll Delay
+ call Delay
  mov eax,1	; return 1 means stage is cleared
  ret
 
