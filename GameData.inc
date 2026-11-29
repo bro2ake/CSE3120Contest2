@@ -89,6 +89,7 @@ EXTERNDEF draftChoices:BYTE
 EXTERNDEF draftSelected:BYTE
 EXTERNDEF picksRemaining:DWORD
 EXTERNDEF catalogStrTable:DWORD
+EXTERNDEF allCardStrTable:DWORD
 
 EXTERNDEF strDraftTitle:BYTE
 EXTERNDEF strPickedTag:BYTE
