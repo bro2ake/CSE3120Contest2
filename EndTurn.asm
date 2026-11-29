@@ -101,6 +101,21 @@ EndTurn PROC USES eax ebx ecx edx esi
   jmp AIStage2
 
   AIStage0:	;Firewall Sentry: alternates between Attack 8 -> Attack 11 -> Defend 6
+   mov eax, enemyTurnIndex
+   xor edx, edx
+   mov ebx, 3
+   div ebx
+   cmp edx,0
+   je S1M0
+   cmp edx, 1
+   je S1M1
+   jmp S1M2
+
+   S0M0:	;Attack 8
+
+   S0M1:	;Attack 11
+
+   S0M2:	;Defend 6
 
   AIStage1: ;Kernel Daemon: alternates between Defend 12 -> Attack 14 -> Buff +2 Strength
 
