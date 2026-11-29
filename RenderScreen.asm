@@ -433,7 +433,17 @@ RenderTitle PROC USES edx
    call WriteString
    
    xor ebx, ebx     ; EBX is hand slot index.
-   
+  DrawHandLoop:
+  cmp ebx, handCount
+  jge DrawEndTurnButton
+  
+  mov dl,6
+  mov dh, bl
+  add dh, 14    ; Row Y - 14 + slot index for each card.
+  call Gotoxy
+
+  ;highlight the card if it is affordable, dim to gray if it costs more than current energy.
+
 
 
   ret
