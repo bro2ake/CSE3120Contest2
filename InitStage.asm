@@ -65,7 +65,7 @@ InitStage PROC USES eax ecx esi
   cmp esi, ecx
   jge DoShuffle
   mov al, masterDeck[esi]
-  mov drawPile[esi]
+  mov drawPile[esi], al
   inc esi
   jmp CopyLoop
 
@@ -86,7 +86,7 @@ ShuffleDrawPile PROC USES eax ebx ecx edx
 
   mov eax, ecx
   inc eax			;upper bound eax+1
-  call RandomRannge
+  call RandomRange
   ; https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle 
   ;swap drawPile[ecx] and drawPile[eax]
   mov bl, drawPile[ecx]
