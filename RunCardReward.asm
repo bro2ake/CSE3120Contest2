@@ -178,11 +178,26 @@ REWARD_POOL_SIZE	EQU	3
    jmp ConfirmRewardPick
 
   HandleRewardMouse:    ; If action committed was a mouse click jump here
+   cmp (MOUSE_EVENT_RECORD PTR [esi]).dwEventFlags, 0
+   jne RewardInputLoop
+   test(MOUSE_EVENT_RECORD PTR[esi]).dwMousePosition
+   jz RewardInputLoop
+
+   mov eax, (MOUSE_EVENT_RECORD PTR [esi]).dwMousePosition
+   shr eax, 16      ;EAX is the clicked Y row
+   cmp eax, 10      ;Row 10 is the skip reward row.
+   je DoneReward
 
   ConfirmRewardPick:
 
   FinishRewardPause:
    mov eax, 450
    call Delay
+
+  DoneReward:
+   mov eax, lightGray + (black * 16)
+   call SetTextColor
+   call Clrscr
+   ret
  RunCardReward ENDP
  END
