@@ -173,6 +173,10 @@ REWARD_POOL_SIZE	EQU	3
    cmp al, '3'
    jg RewardInputLoop
 
+   sub al, '1'      ;Convert key press of '1' through '3' to '0' through '2'
+   movzx ebx, al
+   jmp ConfirmRewardPick
+
   HandleRewardMouse:    ; If action committed was a mouse click jump here
 
   ConfirmRewardPick:
