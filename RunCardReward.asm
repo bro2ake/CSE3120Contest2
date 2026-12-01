@@ -88,7 +88,21 @@ REWARD_POOL_SIZE	EQU	3
   ApplyRewardColor:
    call SetTextColor
 
-  DrawSkipAndFooter
+   ;Print numbers in front of card rewards
+   mov al, '['
+   call WriteChar
+   mov eax, ebx
+   inc eax
+   call WriteDec
+   mov al, ']'
+   call WriteChar
+   mov al, ' '
+   call WriteChar
+
+   ;Print the card descriptions
+   movzx eax, rewardChoices[ebx]
+
+  DrawSkipAndFooter:
     ;Draw Skip option at row 10
 
   RunCardReward ENDP
