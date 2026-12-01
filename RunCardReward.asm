@@ -19,7 +19,7 @@ REWARD_POOL_SIZE	EQU	3
 
    ;reset catalog for a clean role every stage reward
    xor esi, esi
-   ResetRewardPool;
+   ResetRewardPool:
     cmp esi, CATALOG_SIZE
     jge RollThreeCards
     mov eax, esi
@@ -54,10 +54,10 @@ REWARD_POOL_SIZE	EQU	3
    ;Header Banner at row 2
    mov eax, lightCyan + (black * 16)
    call SetTextColor
-   mod dl, 4
+   mov dl, 4
    mov dh, 2
    call Gotoxy
-   mov edx, OFFSET streRewardBanner
+   mov edx, OFFSET strRewardBanner
    call WriteString
    ;Subtitle Prompt at row 4
    mov eax, lightGray + (black * 16)
@@ -69,7 +69,7 @@ REWARD_POOL_SIZE	EQU	3
    call WriteString
 
    ;Three card choices at rows 6, 7, 8
-   xor esi, esi
+   xor ebx, ebx
   DrawRewardRows:
    cmp ebx, REWARD_POOL_SIZE
    jge DrawSkipAndFooter
@@ -180,7 +180,7 @@ REWARD_POOL_SIZE	EQU	3
   HandleRewardMouse:    ; If action committed was a mouse click jump here
    cmp (MOUSE_EVENT_RECORD PTR [esi]).dwEventFlags, 0
    jne RewardInputLoop
-   test(MOUSE_EVENT_RECORD PTR[esi]).dwMousePosition
+   test (MOUSE_EVENT_RECORD PTR[esi]).dwMousePosition, 0001h
    jz RewardInputLoop
 
    mov eax, (MOUSE_EVENT_RECORD PTR [esi]).dwMousePosition
