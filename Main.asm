@@ -48,7 +48,7 @@ main PROC
   ;Load enemy stats, copy MasterDeck, shuffle
   call InitStage
 
-  ;call RunCombatStage					- TO BE IMPLEMENTED
+  call RunCombatStage
   cmp eax,0				;if eax is 0, the playerHP is 0, if eax is 1, the enemy was defeated.
   je PlayerDefeated
 
@@ -59,7 +59,7 @@ main PROC
   jge AllStagesCleared
 
   ;Draft one new card into the MasterDeck
-  ;call RunCardReward					- TO BE IMPLEMENTED
+  call RunCardReward
   jmp StageLoop
 
   AllStagesCleared:
