@@ -141,10 +141,18 @@ REWARD_POOL_SIZE	EQU	3
     cmp rewardPickedIdx, -1     ; -1 means no card was selected.
     jne FinishRewardPause
 
+   INVOKE FlushConsoleInputBuffer, hStdIn
+  
+  RewardInputLoop:      ;Wait for user to select a card reward
 
+  HandleRewardKey:      ; If action committed was a key press jump here
 
-   FinishRewardPause:
-    mov eax, 450
-    call Delay
-  RunCardReward ENDP
-  END
+  HandleRewardMouse:    ; If action committed was a mouse click jump here
+
+  ConfirmRewardPick:
+
+  FinishRewardPause:
+   mov eax, 450
+   call Delay
+ RunCardReward ENDP
+ END
