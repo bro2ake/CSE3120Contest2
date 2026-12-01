@@ -157,6 +157,21 @@ REWARD_POOL_SIZE	EQU	3
    cmp (KEY_EVENT_RECORD PTR [esi]).bKeyDown, 0
    je RewardInputLoop
 
+   movzx eax, (KEY_EVENT_RECORD PTR [esi]).wVirtualKeyCode
+   cmp eax, 1Bh     ; ESC skips reward
+   je DoneReward
+   cmp eax, 'S'     ;Skips reward 'S'
+   je DoneReward
+
+   mov al, (KEY_EVENT_RECORD PTR [esi]).uChar.AsciiChar
+   cmp al, '0'  ; '0' also skips reward
+   je DoneReward
+
+   ;Invalid Key Presses
+   cmp al, '1'
+   jl RewardInputLoop
+   cmp al, '3'
+   jg RewardInputLoop
 
   HandleRewardMouse:    ; If action committed was a mouse click jump here
 
