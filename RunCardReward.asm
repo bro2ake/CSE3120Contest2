@@ -26,6 +26,23 @@ REWARD_POOL_SIZE	EQU	3
     mov catalogPool[esi], al
     inc esi
     jmp ResetRewardPool
+ 
+  RollThreeCards:
+   ;Shuffle for three distinct cards, using same technique as in InitNewRun
+   xor esi, esi
+  SampleRewardLoop:
+   cmp esi, REWARD_POOL_SIZE
+   jge DrawRewardScreen
+   mov eax, CATALOG_SIZE
+   sub eax,esi
+   call RandomRange     ;call random range for the amount of unique cards
+   add eax, esi
+
+   mov bl, catalogPool[esi]
+   mov dl, catalogPool[eax]
+   mov catalogPool[esi], dl
+   mov catalogPool[eax], bl
+
 
   RunCardReward ENDP
   END
