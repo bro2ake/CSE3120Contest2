@@ -121,6 +121,21 @@ REWARD_POOL_SIZE	EQU	3
     call Gotoxy
     mov eax, yellow + (black * 16)
     call SetTextColor
+    mov edx, OFFSET strRewardSkip
+    call WriteString
+
+    ;show current amount of cards in master deck
+    mov dl, 4
+    mov dh, 13
+    call Gotoxy
+    mov eax, gray + (black * 16)
+    call SetTextColor
+    mov edx, OFFSET strRewardDeckInfo
+    call WriteString
+    mov eax, masterDeckCount
+    call WriteDec
+    mov edx, OFFSET strRewardCardsWord
+    call WriteString
 
   RunCardReward ENDP
   END
