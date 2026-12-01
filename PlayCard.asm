@@ -154,6 +154,7 @@ PlayCard PROC USES eax ebx ecx edx esi edi
  Eff_GarbageColl::	; Gain 8 Block, Draw One card
   mov eax, 8
   call GainPlayerBlock
+  callDrawOneCard
   jmp DonePlayCard
 
  Eff_InlineASM::		; Add One energy
