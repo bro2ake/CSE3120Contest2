@@ -188,7 +188,20 @@ REWARD_POOL_SIZE	EQU	3
    cmp eax, 10      ;Row 10 is the skip reward row.
    je DoneReward
 
+   cmp eax, 6
+   jl RewardInputLoop
+   cmp eax, 8
+   jg RewardInputLoop
+
+   sub eax, 6
+   mov ebx, eax     ;Convert rows '6' through '8' to slots '0' through '2'
+
   ConfirmRewardPick:
+   mov rewardPickedIdx, ebx
+   mov al, rewardChoices[ebx]
+   mov edi, masterDeckCount
+   inc masterDeckCount
+   jmp DrawRewardScreen     ;redraw to show card added to deck.
 
   FinishRewardPause:
    mov eax, 450
