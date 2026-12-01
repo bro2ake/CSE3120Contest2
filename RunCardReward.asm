@@ -59,12 +59,23 @@ REWARD_POOL_SIZE	EQU	3
    call Gotoxy
    mov edx, OFFSET streRewardBanner
    call WriteString
-
    ;Subtitle Prompt at row 4
+   mov eax, lightGray + (black * 16)
+   call SetTextColor
+   mov dl, 4
+   mov dh, 4
+   call Gotoxy
+   mov edx, OFFSET strRewardPrompt
+   call WriteString
 
    ;Three card choices at rows 6, 7, 8
+   xor esi, esi
   DrawRewardRows:
-   
+   cmp ebx, REWARD_POOL_SIZE
+   jge DrawSkipAndFooter
+
+  DrawSkipAndFooter
+    ;Draw Skip option at row 10
 
   RunCardReward ENDP
   END
