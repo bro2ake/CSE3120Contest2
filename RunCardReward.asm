@@ -180,7 +180,7 @@ REWARD_POOL_SIZE	EQU	3
   HandleRewardMouse:    ; If action committed was a mouse click jump here
    cmp (MOUSE_EVENT_RECORD PTR [esi]).dwEventFlags, 0
    jne RewardInputLoop
-   test (MOUSE_EVENT_RECORD PTR[esi]).dwMousePosition, 0001h
+   test (MOUSE_EVENT_RECORD PTR[esi]).dwButtonState, 0001h
    jz RewardInputLoop
 
    mov eax, (MOUSE_EVENT_RECORD PTR [esi]).dwMousePosition
@@ -200,6 +200,7 @@ REWARD_POOL_SIZE	EQU	3
    mov rewardPickedIdx, ebx
    mov al, rewardChoices[ebx]
    mov edi, masterDeckCount
+   mov masterDeck[edi], al
    inc masterDeckCount
    jmp DrawRewardScreen     ;redraw to show card added to deck.
 
