@@ -144,8 +144,19 @@ REWARD_POOL_SIZE	EQU	3
    INVOKE FlushConsoleInputBuffer, hStdIn
   
   RewardInputLoop:      ;Wait for user to select a card reward
+   INVOKE ReadConsoleInputA, hStdIn, ADDR inputRec, 1, ADDR eventsRead
+   lea esi, inputRec.Event
+
+   cmp inputRec.EventType, KEY_EVENT
+   je HandleRewardKey
+   cmp inputRec. EventType, MOUSE_EVENT
+   je HandleRewardMouse
+   jmp RewardInputLoop          ;If nothing happens loop back
 
   HandleRewardKey:      ; If action committed was a key press jump here
+   cmp (KEY_EVENT_RECORD PTR [esi]).bKeyDown, 0
+   je RewardInputLoop
+
 
   HandleRewardMouse:    ; If action committed was a mouse click jump here
 
