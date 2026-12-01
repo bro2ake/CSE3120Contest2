@@ -74,6 +74,20 @@ REWARD_POOL_SIZE	EQU	3
    cmp ebx, REWARD_POOL_SIZE
    jge DrawSkipAndFooter
 
+   mov dl, 6
+   mov dh, bl
+   add dh, 6
+   call Gotoxy
+
+   cmp ebx, rewardPickedIdx
+   je PickedRewardColor
+   mov eax, white + (black * 16)
+   jmp ApplyRewardColor     ;If card is selected, jump to change color to green
+  PickedRewardColor:
+   mov eax, lightGreen + (black * 16)
+  ApplyRewardColor:
+   call SetTextColor
+
   DrawSkipAndFooter
     ;Draw Skip option at row 10
 
