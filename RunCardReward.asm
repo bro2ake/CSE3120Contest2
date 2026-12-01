@@ -12,3 +12,20 @@ REWARD_POOL_SIZE	EQU	3
  strRewardAddedTag   BYTE "  [ADDED TO DECK]", 0
  strRewardDeckInfo   BYTE "Current Master Deck Size: ", 0
  strRewardCardsWord  BYTE " cards", 0
+
+ .code
+  RunCardReward PROC USES eax ebx ecx edx esi edi
+   mov rewardPickedIdx, -1
+
+   ;reset catalog for a clean role every stage reward
+   xor esi, esi
+   ResetRewardPool;
+    cmp esi, CATALOG_SIZE
+    jge RollThreeCards
+    mov eax, esi
+    mov catalogPool[esi], al
+    inc esi
+    jmp ResetRewardPool
+
+  RunCardReward ENDP
+  END
