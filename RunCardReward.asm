@@ -137,5 +137,14 @@ REWARD_POOL_SIZE	EQU	3
     mov edx, OFFSET strRewardCardsWord
     call WriteString
 
+    ;pause briefly if a card was selected, so player can verify it was added.
+    cmp rewardPickedIdx, -1     ; -1 means no card was selected.
+    jne FinishRewardPause
+
+
+
+   FinishRewardPause:
+    mov eax, 450
+    call Delay
   RunCardReward ENDP
   END
