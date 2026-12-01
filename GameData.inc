@@ -47,6 +47,7 @@ RunCombatStage	  PROTO
 RenderCombat	  PROTO
 PlayCard		  PROTO
 EndTurn			  PROTO
+RunCardReward	  PROTO
 
 ; --- Shared Global Variables (defined in gamedata.asm) ---
 
