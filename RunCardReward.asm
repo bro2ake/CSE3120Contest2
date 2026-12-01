@@ -101,9 +101,26 @@ REWARD_POOL_SIZE	EQU	3
 
    ;Print the card descriptions
    movzx eax, rewardChoices[ebx]
+   sub eax, 4
+   mov edx, catalogStrTable[eax*4]
+   call WriteString
+
+   cmp ebx, rewardPickedIdx
+   jne NextRewardRow
+   mov edx, OFFSET strRewardAddedTag
+   call WriteString
+
+  NextRewardRow:
+   inc ebx
+   jmp DrawRewardRows
 
   DrawSkipAndFooter:
     ;Draw Skip option at row 10
+    mov dl, 6
+    mov dh, 10
+    call Gotoxy
+    mov eax, yellow + (black * 16)
+    call SetTextColor
 
   RunCardReward ENDP
   END
