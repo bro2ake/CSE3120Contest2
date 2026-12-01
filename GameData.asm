@@ -44,12 +44,12 @@ INCLUDE GameData.inc
  enemyNamePtr    DWORD OFFSET strEnemy1
 
 ; Card Piles
- masterDeck			BYTE	40 DUP(0)
+ masterDeck			BYTE	60 DUP(0)
  masterDeckCount	DWORD	0
- drawPile			BYTE	40 DUP(0)
- handPile			BYTE	5 DUP(0)
+ drawPile			BYTE	60 DUP(0)
+ handPile			BYTE	15 DUP(0)
  handCount			DWORD	0
- discardPile		BYTE	40 DUP(0)
+ discardPile		BYTE	60 DUP(0)
  discardCount		DWORD   0
  drawCount          DWORD   0
 
