@@ -43,6 +43,28 @@ REWARD_POOL_SIZE	EQU	3
    mov catalogPool[esi], dl
    mov catalogPool[eax], bl
 
+   add dl, 4
+   mov rewardChoices[esi], dl
+   inc esi
+   jmp SampleRewardLoop
+
+  DrawRewardScreen:
+   call Clrscr
+
+   ;Header Banner at row 2
+   mov eax, lightCyan + (black * 16)
+   call SetTextColor
+   mod dl, 4
+   mov dh, 2
+   call Gotoxy
+   mov edx, OFFSET streRewardBanner
+   call WriteString
+
+   ;Subtitle Prompt at row 4
+
+   ;Three card choices at rows 6, 7, 8
+  DrawRewardRows:
+   
 
   RunCardReward ENDP
   END
