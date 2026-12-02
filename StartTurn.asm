@@ -29,7 +29,7 @@ DrawOneCard PROC USES eax ecx esi
  jle DoneDraw
  ; Move all cards from discard to draw and shuffle.
  xor esi,esi
- MovDiscardLoop:
+ MoveDiscardLoop:
   cmp esi, ecx
   jge FinishReshuffle
   mov al, discardPile[esi]
@@ -47,6 +47,10 @@ DrawOneCard PROC USES eax ecx esi
   dec drawCount
   mov esi, drawCount
   mov al, drawPile[esi]
+  cmp al, 1
+  jl DrawOneCard
+  cmp al, 23
+  jg DrawOneCard
 
   ;push into handPile
   mov esi, handCount
