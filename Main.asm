@@ -63,11 +63,11 @@ main PROC
   jmp StageLoop
 
   AllStagesCleared:
-   ;call RenderVictory					- TO BE IMPLEMENTED
+   call RenderVictory
    jmp PromptReplay
 
   PlayerDefeated:
-   ;call RenderGameOver					- TO BE IMPLEMENTED
+   call RenderGameOver
    jmp PromptReplay
 
   PromptReplay:
