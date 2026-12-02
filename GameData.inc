@@ -1,3 +1,4 @@
+INCLUDE Structs.inc
 ; Card ID Constants 
 CARD_STRIKE       EQU 1
 CARD_DEFEND       EQU 2
