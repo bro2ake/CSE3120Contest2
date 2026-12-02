@@ -492,4 +492,14 @@ RenderTitle PROC USES edx
    call SetTextColor
    ret
 RenderCombat ENDP
+
+RenderVictory PROC USES eax
+ ; TODO: Show game victory screen, delay for a few seconds, and then return to home screen for replayability.
+ ret
+RenderVictory ENDP
+
+RenderGameOver PROC USES eax
+ ; TODO: Show game loss screen, delay for a few seconds, and then return to home screen for replayability.
+ ret
+RenderVictory ENDP
 END
