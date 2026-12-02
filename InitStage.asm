@@ -33,6 +33,7 @@ InitStage PROC USES eax ecx esi
 
  SetupStage1:
  ; The Mantissa, (45 HP, opens with 8 DMG attack)
+ mov enemyNamePtr, OFFSET strEnemy1
  mov enemyMaxHP, 45
  mov enemyHP, 45
  mov enemyIntentType, INTENT_ATTACK
@@ -41,6 +42,7 @@ InitStage PROC USES eax ecx esi
 
  SetupStage2:
  ; Kernel Daemon (75 HP, opens with 12 Block)
+ mov enemyNamePtr, OFFSET strEnemy2
  mov enemyMaxHP, 75
  mov enemyHP, 75
  mov enemyIntentType, INTENT_DEFEND
@@ -49,6 +51,7 @@ InitStage PROC USES eax ecx esi
 
  SetupStage3:
  ;Assembly of God (115 HP, opens with 14 DMG attack)
+ mov enemyNamePtr, OFFSET strEnemy3
  mov enemyMaxHP, 115
  mov enemyHP, 115
  mov enemyIntentType, INTENT_ATTACK
