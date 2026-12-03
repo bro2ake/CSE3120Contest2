@@ -32,12 +32,24 @@ monster21 BYTE " \----'` -~____  ",0
 monster22 BYTE "               ~~~~~--------,.___     -FIRE SENTRY",0
 monster23 BYTE "                                 ```\_",0
 
+
+;second monster stuff
+kernel_daemon1 BYTE "                        __,-----,,,,  ,,,--------,__  ",0
+karnel_daemon2 BYTE "                     _-/|\\/|\\/|\\\|\//\\\//|/|//|\\_ ",0
+kernel_daemon3 BYTE "                    /|\/\//\\\\\\\\\\//////////////\\\\ " ,0                         ,0
+kernel_daemon4 BYTE "                  //|//           \\\///            |\\|\  ",0
+kernel_daemon5 BYTE "          ,-'  .  .  .  .  .
+kernel_daemon6 BYTE "       ,-'  .  .  .  .  .  .  .  .  .  .  .  .  .   `-, ",0
+kernel_daemon7 BYTE "    ,-'  .  .  .  .  .  ",0
+kernel_daemon8 BYTE " ,-'  .  .  .  .  .  .  .  .  .  .  .  .  .   `-, ",0
+kernel_daemon9 BYTE ",'  .  .  .  .  .  .
+kernel_daemon10 BYTE ",'  .  .  .  .  .  .  .  .  .  .  .  .  .   `-, ",0
 .code
 MONSTER_WIDTH EQU 50          
 ;drawings for the first boss
 DrawMonster1 PROC USES eax ebx ecx edx esi
     call GetMaxXY             
-    sub dx, MONSTER_WIDTH     ; start column = width - 50
+    sub dx, MONSTER_WIDTH     ; start columm for drawing monster
     jns ColumnOK
     xor dx, dx                
 ColumnOK:
