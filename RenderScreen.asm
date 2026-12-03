@@ -81,6 +81,7 @@ strVicHp    BYTE "Remaining Core Integrity: ", 0
 strVicDeck  BYTE "Final Compiled Deck Size: ", 0
 strLossSub  BYTE "FATAL EXCEPTION 0xC0000005 // KERNEL COMPROMISED ON STAGE ", 0
 strLossBy   BYTE "Terminated By: ", 0
+strReplay   BYTE ">>> Press [R] to Reboot Run   |   Press any other key to Exit <<<", 0
 
 .code
 RenderTitle PROC USES edx
@@ -510,8 +511,21 @@ RenderTitle PROC USES edx
    ret
 RenderCombat ENDP
 
-RenderVictory PROC USES eax
+RenderVictory PROC USES eax edx
  ; TODO: Show game victory screen, delay for a few seconds, and then return to home screen for replayability.
+
+ mov eax, lightGray + (black * 16)
+    call SetTextColor
+    call Clrscr
+
+    ; Top Divider
+    mov eax, lightGreen + (black * 16)
+    call SetTextColor
+    mov dh, 3
+    mov dl, 32
+    call Gotoxy
+    mov edx, OFFSET divider
+    call WriteString
  ret
 RenderVictory ENDP
 
