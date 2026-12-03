@@ -514,7 +514,7 @@ RenderCombat ENDP
 RenderVictory PROC USES eax edx
  ; TODO: Show game victory screen, delay for a few seconds, and then return to home screen for replayability.
 
- mov eax, lightGray + (black * 16)
+    mov eax, lightGray + (black * 16)
     call SetTextColor
     call Clrscr
 
@@ -581,7 +581,29 @@ RenderVictory PROC USES eax edx
     call WriteString
     mov eax, playerMaxHP
     call WriteDec
- ret
+
+    mov dh, 17
+    mov dl, 42
+    call Gotoxy
+    mov edx, OFFSET strVicDeck
+    call WriteString
+    mov eax, masterDeckCount
+    call WriteDec
+    mov edx, OFFSET strRewardCardsWord
+    call WriteString
+
+    ; Replay Prompt
+    mov eax, yellow + (black * 16)
+    call SetTextColor
+    mov dh, 21
+    mov dl, 27
+    call Gotoxy
+    mov edx, OFFSET strReplay
+    call WriteString
+
+    mov eax, lightGray + (black * 16)
+    call SetTextColor
+    ret
 RenderVictory ENDP
 
 RenderGameOver PROC USES eax
