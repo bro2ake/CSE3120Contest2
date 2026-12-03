@@ -66,7 +66,24 @@ kernel_daemon29 BYTE "        @@@@@@@@@@@@@@@@@@@@@~-_  \  /  |  \   /  _-~@@@@@
 kernel_daemon30 BYTE "        @@@@@@@@@@@@@@@@@@@@@@@@~~-\/   |   \/ -~~@@@@@@@@@@@@@@@@@@@@@@@   ",0
 kernel_daemon31 BYTE "        @@@@@@@@@@@@@@@@@@@@@@@(=)=;==========;=(=)@@@@@@@@@@@@@@@@@@@@@@ ",0
 kernel_daemon32 BYTE "        @@@@@@@@@@@@@@@@@@@@@@@@@@@;    |     ;@@@@@@@@@@@@@@@@@@@@@@@@@@   ",0
-                                                                    
+
+
+DWORD OFFSET monster8
+            DWORD OFFSET monster9
+            DWORD OFFSET monster10
+            DWORD OFFSET monster11
+            DWORD OFFSET monster12
+            DWORD OFFSET monster13
+            DWORD OFFSET monster14
+            DWORD OFFSET monster15
+            DWORD OFFSET monster16
+            DWORD OFFSET monster17
+            DWORD OFFSET monster18
+            DWORD OFFSET monster19
+            DWORD OFFSET monster20
+            DWORD OFFSET monster21
+            DWORD OFFSET monster22
+            DWORD OFFSET monster23
 .code
 MONSTER_WIDTH EQU 50          
 ;drawings for the first boss
