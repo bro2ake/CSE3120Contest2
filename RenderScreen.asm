@@ -526,6 +526,25 @@ RenderVictory PROC USES eax edx
     call Gotoxy
     mov edx, OFFSET divider
     call WriteString
+
+    ; Victory Banner
+    mov dh, 5
+    mov dl, 37
+    call Gotoxy
+    mov edx, OFFSET vicArt1
+    call WriteString
+
+    mov dh, 6
+    mov dl, 37
+    call Gotoxy
+    mov edx, OFFSET vicArt2
+    call WriteString
+
+    mov dh, 7
+    mov dl, 37
+    call Gotoxy
+    mov edx, OFFSET vicArt3
+    call WriteString
  ret
 RenderVictory ENDP
 
