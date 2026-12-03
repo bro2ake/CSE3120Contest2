@@ -665,6 +665,16 @@ RenderGameOver PROC USES eax
     mov eax, currentStage
     inc eax                         ; Convert 0-based stage index to 1 through 3
     call WriteDec
+
+    mov eax, white + (black * 16)
+    call SetTextColor
+    mov dh, 16
+    mov dl, 38
+    call Gotoxy
+    mov edx, OFFSET strLossBy
+    call WriteString
+    mov edx, enemyNamePtr
+    call WriteString
  ret
 RenderGameOver ENDP
 END
