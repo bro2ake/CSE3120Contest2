@@ -31,3 +31,17 @@ monster20 BYTE "\----.  __ /                                    `-",0
 monster21 BYTE " \----'` -~____  ",0
 monster22 BYTE "               ~~~~~--------,.___     -FIRE SENTRY",0
 monster23 BYTE "                                 ```\_",0
+
+.code
+DrawMonster1 PROC USES eax ebx ecx edx esi
+    mov eax, lightRed + (black * 16)
+    call SetTextColor
+    mov esi, OFFSET monsterTable
+    mov ecx, 23
+    mov bl, 1                 ; starting row
+MonsterLoop:
+    mov dl, 45                ; starting column
+    mov dh, bl
+    call Gotoxy
+    mov edx, [esi]            ; edx now holds the string pointer
+ 
