@@ -86,7 +86,7 @@ PlayCard PROC USES eax ebx ecx edx esi edi
   jmp DonePlayCard
 
  Eff_Firewall::		; Gain 12 block, draw 1 card
-  mov eax, 10
+  mov eax, 12
   call GainPlayerBlock
   call DrawOneCard
   jmp DonePlayCard
@@ -110,6 +110,9 @@ PlayCard PROC USES eax ebx ecx edx esi edi
 
  Eff_MemLeak::		; Decrease enemy strength by 2
   sub enemyStrength,2
+  cmp enemyStrength,0
+  jge DonePlayCard
+  mov enemyStrength,0
   jmp DonePlayCard
 
  Eff_ThreadPool::	; Deal 5 Damage to enemy twice
