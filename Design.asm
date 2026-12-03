@@ -15,19 +15,20 @@ monster4 BYTE "        |           |  ",0
 monster5 BYTE "        |           :   ",0
 monster6 BYTE "      /_,-==/     .'  ",0
 monster7 BYTE "     /'`\*  ;      :   ",0
-monster8 BYTE "     :'    `-        :   ",0
-monster9 BYTE "     `~*,'     .     :   ",0
-monster10 BYTE "     :__.,._  `;  :       ",0
-monster11 BYTE "     `\'    )  '  `,      ",0
-monster12 BYTE "          \-/  '     )      ",0
-monster13 BYTE "          :'          \ _   ",0
-monster14 BYTE "          `~---,-~    `,)    ",0
+monster8 BYTE "                                 :'    `-        :   ",0
+monster9 BYTE "                                 `~*,'     .     :   ",0
+monster10 BYTE "                                :__.,._  `;  :       ",0
+monster11 BYTE "                                 `\'    )  '  `,      ",0
+monster12 BYTE "                                \-/  '     )      ",0
+monster13 BYTE "                                 :'          \ _   ",0
+monster14 BYTE "                                `~---,-~    `,)    ",0
 monster15 BYTE "          ___                   \     /~`\  ",0
-    \---__ `;~~~-------------~~~(| _-'    `,
-  ---, ' \`-._____     _______.---'         \
- \--- `~~-`,      ~~~~~~                     `,
-\----      )                                   \
-\----.  __ /                                    `-
- \----'` -~____  
-               ~~~~~--------,.___     -FIRE SENTRY
-                                 ```\_",0
+monster15 BYTE "          ___                   \     /~`\  ",0
+monster16 BYTE "    \---__ `;~~~-------------~~~(| _-'    `,",0
+monster17 BYTE "  ---, ' \`-._____     _______.---'         \",0
+monster18 BYTE " \--- `~~-`,      ~~~~~~                     `,",0
+monster19 BYTE "\----      )                                   \",0
+monster20 BYTE "\----.  __ /                                    `-",0
+monster21 BYTE " \----'` -~____  ",0
+monster22 BYTE "               ~~~~~--------,.___     -FIRE SENTRY",0
+monster23 BYTE "                                 ```\_",0
