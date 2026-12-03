@@ -675,6 +675,18 @@ RenderGameOver PROC USES eax
     call WriteString
     mov edx, enemyNamePtr
     call WriteString
- ret
+
+    ; Replay Prompt
+    mov eax, lightCyan + (black * 16)
+    call SetTextColor
+    mov dh, 21
+    mov dl, 27
+    call Gotoxy
+    mov edx, OFFSET strReplay
+    call WriteString
+
+    mov eax, lightGray + (black * 16)
+    call SetTextColor
+    ret
 RenderGameOver ENDP
 END
