@@ -38,10 +38,23 @@ DrawMonster1 PROC USES eax ebx ecx edx esi
     call SetTextColor
     mov esi, OFFSET monsterTable
     mov ecx, 23
-    mov bl, 1                 ; starting row
+    mov bl, 1 
+ColumnOK:
+    mov bh, dl                ; bh = start column
+
+    mov eax, lightRed + (black * 16)
+    call SetTextColor
+    mov esi, OFFSET monsterTable
+    mov ecx, 23               ; number of art lines
+    mov bl, 1                 ; bl = current row                ; starting row
 MonsterLoop:
-    mov dl, 45                ; starting column
+    mov dl, bh
     mov dh, bl
     call Gotoxy
     mov edx, [esi]            ; edx now holds the string pointer
- 
+    call WriteString
+    add esi, 4
+    inc bl
+    loop MonsterLoop
+    ret
+DrawMonster1 ENDP
