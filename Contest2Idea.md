@@ -22,3 +22,4 @@ File layout intent:
 - Stucts.inc: STRUCT blueprints for CARD, ENEMY; also holds PROTO declarations for cross-file procedures like ShuffleDeck, PlayCard, and RenderHand.
 - Macros.inc: any helper macros that are needed like mDrawCard, mPrintAt
 - More files can be added as needed.
+- Design.asm print out a image of the different bosses from the website https://www.asciiart.eu/mythology/monsters which i got most of the art from and integrated it with our code also handling for terminal size
