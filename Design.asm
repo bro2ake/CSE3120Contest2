@@ -49,18 +49,18 @@ kernel_daemon12 BYTE "              /|||;  :  /       \~~-___-~~/       \  :  ;|
 kernel_daemon13 BYTE "              /\|;    -_\  (o)  / ,'; ;', \  (o)  /_-    ;||    ",0
 kernel_daemon14 BYTE "                |\|;      ~-____--~'  ; ;  '~--____-~      ;\|     ",0
 kernel_daemon15 BYTE "                ||;            ,`   ;   ;   ',            ;||    ",0
-karnel_daemon16 BYTE "                 |\ ;        ,'`    (  _  )    `',        ;/|__   ",0
-karnel_daemon17 BYTE "           _,-~###\|/;    ,'`        ~~ ~~        `',    ;|\###~-,_    ",0                                                  
-karnel_daemon18 BYTE "        ,'#########||;  '                           '  ;\|/#######`, ",0
-karnel_daemon19 BYTE "        .############; ,         _--~~-~~--_           ;#############'. ",0
-kaenel_daemon20 BYTE "        ,-' `;-,########;        ,; |_| | |_| ;,       ;;########,-;' `-,  ",0
-karnel_daemon21 BYTE "             ;@`,######;       ;_| :%`~'~'%: |_;       ;######,'@;      ",0
-kernel_daemon22 BYTE "                                                                          ",0
-kernel_daemon22 BYTE "                                                                          ",0
-kernel_daemon22 BYTE "                                                                          ",0
-kernel_daemon22 BYTE "                                                                          ",0
-kernel_daemon22 BYTE "                                                                          ",0
-kernel_daemon22 BYTE "                                                                          ",0
+kernel_daemon16 BYTE "                 |\ ;        ,'`    (  _  )    `',        ;/|__   ",0
+kernel_daemon17 BYTE "           _,-~###\|/;    ,'`        ~~ ~~        `',    ;|\###~-,_    ",0                                                  
+kernel_daemon18 BYTE "        ,'#########||;  '                           '  ;\|/#######`, ",0
+kernel_daemon19 BYTE "        .############; ,         _--~~-~~--_           ;#############'. ",0
+kernel_daemon20 BYTE "        ,-' `;-,########;        ,; |_| | |_| ;,       ;;########,-;' `-,  ",0
+kernel_daemon21 BYTE "             ;@`,######;       ;_| :%`~'~'%: |_;       ;######,'@;      ",0
+kernel_daemon22 BYTE "              ;@@`,#####;     :%%`\/%%%%%%%\/'%%:     ;#####,'@@;        ",0
+kernel_daemon22 BYTE "               ;@@@`,####;     :%%%%%%%%%%%%%%%;     ;####,'@@@;         ",0
+kernel_daemon22 BYTE "                ;@@@@`,###;     ;./\_%%%%%_/\.;     ;####,@@@@;              ",0
+kernel_daemon22 BYTE "             _-'@@@@@@@@;-~;     ~~--|~|~|--~~     ;~--;@@@@@@@'-_                ",0
+kernel_daemon22 BYTE "         _,-'@@@@@@@@@@@@;  ;        ~~~~~        ;   ;@@@@@@@@@@@`-,_",0
+kernel_daemon22 BYTE "        ,~@@@@@@@@@@@@@@@@@;  \`~--__         __--~/  ;@@@@@@@@@@@@@@@@~,   ",0
 kernel_daemon22 BYTE "                                                                          ",0
 kernel_daemon22 BYTE "                                                                          ",0
 kernel_daemon22 BYTE "                                                                          ",0
