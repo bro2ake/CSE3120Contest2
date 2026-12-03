@@ -212,24 +212,28 @@ BOSS_WIDTH    EQU 42
 ;drawings for the first boss
 DrawArtRight PROC USES eax ebx ecx edx esi edi
     mov edi, eax              ; save color
-    push ebx
-    push ecx
     call GetMaxXY             ; AX = rows, DX = columns
-    pop ecx
-    pop ebx
     sub dx, bx                ; start column = columns - width
     jns ColumnOK
-    xor dx, dx               
+    xor dx, dx
 ColumnOK:
     mov bh, dl                ; bh = start column
+
+    ; clamp: don't draw more lines than the screen has
+    movzx eax, ax             ; AX rows -> EAX
+    cmp ecx, eax
+    jle LinesOK
+    mov ecx, eax              ; truncate line count
+LinesOK:
+
     mov eax, edi
     call SetTextColor
-    mov bl, 1    
-    MonsterLoop:
+    mov bl, 1
+MonsterLoop:
     mov dl, bh
     mov dh, bl
     call Gotoxy
-    mov edx, [esi]            ; edx now holds the string pointer
+    mov edx, [esi]
     call WriteString
     add esi, 4
     inc bl
