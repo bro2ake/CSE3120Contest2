@@ -35,22 +35,22 @@ monster23 BYTE "                                 ```\_",0
 
 ;second monster stuff
 kernel_daemon1 BYTE "                        __,-----,,,,  ,,,--------,__  ",0
-karnel_daemon2 BYTE "                     _-/|\\/|\\/|\\\|\//\\\//|/|//|\\_ ",0
-kernel_daemon3 BYTE "                    /|\/\//\\\\\\\\\\//////////////\\\\ " ,0                        
+kernel_daemon2 BYTE "                     _-/|\\/|\\/|\\\|\//\\\//|/|//|\\_ ",0
+kernel_daemon3 BYTE "                    /|\/\//\\\\\\\\\\//////////////\\\\ ",0
 kernel_daemon4 BYTE "                  //|//           \\\///            |\\|\  ",0
 kernel_daemon5 BYTE "                  //|//           \\\///            |\\|\ ",0
 kernel_daemon6 BYTE "                 ///|\/             \/               \|\|\ ",0
 kernel_daemon7 BYTE "                |/|//                                 |\\|\   ",0
 kernel_daemon8 BYTE "                |/|/                                    \|\|\ ",0
 kernel_daemon9 BYTE "                ///;    ,,=====,,,  ~~-~~  ,,,=====,,    ;|\|\ ",0
-kernel_daemon10 BYTE "               |/|/   '"          `'     '"          "'   ;|\|",0
+kernel_daemon10 BYTE "               |/|/   '""          `'     '""          ""'   ;|\|",0
 kernel_daemon11 BYTE "              ||/`;   _--~~~~--__         __--~~~~--_   ;/|\|       ",0
 kernel_daemon12 BYTE "              /|||;  :  /       \~~-___-~~/       \  :  ;|\|      ",0
 kernel_daemon13 BYTE "              /\|;    -_\  (o)  / ,'; ;', \  (o)  /_-    ;||    ",0
 kernel_daemon14 BYTE "                |\|;      ~-____--~'  ; ;  '~--____-~      ;\|     ",0
 kernel_daemon15 BYTE "                ||;            ,`   ;   ;   ',            ;||    ",0
 kernel_daemon16 BYTE "                 |\ ;        ,'`    (  _  )    `',        ;/|__   ",0
-kernel_daemon17 BYTE "           _,-~###\|/;    ,'`        ~~ ~~        `',    ;|\###~-,_    ",0                                                  
+kernel_daemon17 BYTE "           _,-~###\|/;    ,'`        ~~ ~~        `',    ;|\###~-,_    ",0
 kernel_daemon18 BYTE "        ,'#########||;  '                           '  ;\|/#######`, ",0
 kernel_daemon19 BYTE "        .############; ,         _--~~-~~--_           ;#############'. ",0
 kernel_daemon20 BYTE "        ,-' `;-,########;        ,; |_| | |_| ;,       ;;########,-;' `-,  ",0
