@@ -71,6 +71,17 @@ IFNDEF ReadConsoleInputA
 ReadConsoleInputA PROTO, hConsoleInput:DWORD, lpBuffer:PTR INPUT_RECORD, nLength:DWORD, lpNumberOfEventsRead:PTR DWORD
 ENDIF
 IFNDEF FlushConsoleInputBuffer
+FlushConsoleInputBuffer PROTO, hConsoleInput:DWORD
+ENDIF
+IFNDEF SetConsoleMode
+SetConsoleMode PROTO, hConsoleHandle:DWORD, dwMode:DWORD
+ENDIF
+IFNDEF SetConsoleCursorInfo
+SetConsoleCursorInfo PROTO, hConsoleOutput:DWORD, lpConsoleCursorInfo:PTR CONSOLE_CURSOR_INFO
+ENDIF
+IFNDEF SetConsoleTitleA
+SetConsoleTitleA PROTO, lpConsoleTitle:PTR BYTE
+ENDIF
 ; Card ID Constants 
 CARD_STRIKE       EQU 1
 CARD_DEFEND       EQU 2
