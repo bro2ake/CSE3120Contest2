@@ -97,6 +97,24 @@ kernelDaemonTable DWORD OFFSET kernel_daemon1
             DWORD OFFSET kernel_daemon3
             DWORD OFFSET kernel_daemon4
             DWORD OFFSET kernel_daemon5
+            DWORD OFFSET kernel_daemon6
+            DWORD OFFSET kernel_daemon7
+            DWORD OFFSET kernel_daemon8
+            DWORD OFFSET kernel_daemon9
+            DWORD OFFSET kernel_daemon10
+            DWORD OFFSET kernel_daemon11
+            DWORD OFFSET kernel_daemon12
+            DWORD OFFSET kernel_daemon13
+            DWORD OFFSET kernel_daemon14
+            DWORD OFFSET kernel_daemon15
+            DWORD OFFSET kernel_daemon16
+            DWORD OFFSET kernel_daemon17
+            DWORD OFFSET kernel_daemon18
+            DWORD OFFSET kernel_daemon19
+            DWORD OFFSET kernel_daemon20
+            DWORD OFFSET kernel_daemon21
+            DWORD OFFSET kernel_daemon22
+            DWORD OFFSET kernel_daemon23
 .code
 MONSTER_WIDTH EQU 50          
 ;drawings for the first boss
