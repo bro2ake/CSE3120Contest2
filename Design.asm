@@ -68,7 +68,15 @@ kernel_daemon31 BYTE "        @@@@@@@@@@@@@@@@@@@@@@@(=)=;==========;=(=)@@@@@@@
 kernel_daemon32 BYTE "        @@@@@@@@@@@@@@@@@@@@@@@@@@@;    |     ;@@@@@@@@@@@@@@@@@@@@@@@@@@   ",0
 
 
-DWORD OFFSET monster8
+; ---- pointer tables ----
+monsterTable DWORD OFFSET monster1
+            DWORD OFFSET monster2
+            DWORD OFFSET monster3
+            DWORD OFFSET monster4
+            DWORD OFFSET monster5
+            DWORD OFFSET monster6
+            DWORD OFFSET monster7
+            DWORD OFFSET monster8
             DWORD OFFSET monster9
             DWORD OFFSET monster10
             DWORD OFFSET monster11
@@ -84,6 +92,11 @@ DWORD OFFSET monster8
             DWORD OFFSET monster21
             DWORD OFFSET monster22
             DWORD OFFSET monster23
+kernelDaemonTable DWORD OFFSET kernel_daemon1
+            DWORD OFFSET kernel_daemon2
+            DWORD OFFSET kernel_daemon3
+            DWORD OFFSET kernel_daemon4
+            DWORD OFFSET kernel_daemon5
 .code
 MONSTER_WIDTH EQU 50          
 ;drawings for the first boss
