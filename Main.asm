@@ -72,7 +72,6 @@ main PROC
 
   PromptReplay:
    ;wait for 'R' or 'r' to restart or 'Q'/ESC to exit
-   INVOKE FlushConsoleInputBuffer, hStdIn
    call ReadChar
    cmp al, 'r'
    je GameRestart
@@ -81,6 +80,9 @@ main PROC
 
    ;restore cursor before exiting
    mov cursorInfo.bVisible, TRUE
+   mov eax, lightGray + (black * 16)
+   call SetTextColor
+   call Clrscr
    INVOKE ExitProcess,0
 main ENDP
 END main

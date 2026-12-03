@@ -51,10 +51,12 @@ REWARD_POOL_SIZE	EQU	3
    jmp SampleRewardLoop
 
   DrawRewardScreen:
+   mov eax, lightGray + (BG_COLOR * 16)
+   call SetTextColor
    call Clrscr
 
    ;Header Banner at row 2
-   mov eax, lightCyan + (black * 16)
+   mov eax, lightCyan + (BG_COLOR * 16)
    call SetTextColor
    mov dl, 4
    mov dh, 2
@@ -62,7 +64,7 @@ REWARD_POOL_SIZE	EQU	3
    mov edx, OFFSET strRewardBanner
    call WriteString
    ;Subtitle Prompt at row 4
-   mov eax, lightGray + (black * 16)
+   mov eax, lightGray + (BG_COLOR * 16)
    call SetTextColor
    mov dl, 4
    mov dh, 4
@@ -83,10 +85,10 @@ REWARD_POOL_SIZE	EQU	3
 
    cmp ebx, rewardPickedIdx
    je PickedRewardColor
-   mov eax, white + (black * 16)
+   mov eax, white + (BG_COLOR * 16)
    jmp ApplyRewardColor     ;If card is selected, jump to change color to green
   PickedRewardColor:
-   mov eax, lightGreen + (black * 16)
+   mov eax, lightGreen + (BG_COLOR * 16)
   ApplyRewardColor:
    call SetTextColor
 
@@ -121,7 +123,7 @@ REWARD_POOL_SIZE	EQU	3
     mov dl, 6
     mov dh, 10
     call Gotoxy
-    mov eax, yellow + (black * 16)
+    mov eax, yellow + (BG_COLOR * 16)
     call SetTextColor
     mov edx, OFFSET strRewardSkip
     call WriteString
@@ -130,7 +132,7 @@ REWARD_POOL_SIZE	EQU	3
     mov dl, 4
     mov dh, 13
     call Gotoxy
-    mov eax, gray + (black * 16)
+    mov eax, lightGray + (BG_COLOR * 16)
     call SetTextColor
     mov edx, OFFSET strRewardDeckInfo
     call WriteString
@@ -211,7 +213,7 @@ REWARD_POOL_SIZE	EQU	3
    call Delay
 
   DoneReward:
-   mov eax, lightGray + (black * 16)
+   mov eax, lightGray + (BG_COLOR * 16)
    call SetTextColor
    call Clrscr
    ret

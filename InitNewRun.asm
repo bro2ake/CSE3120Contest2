@@ -92,6 +92,8 @@ DraftStartingCards PROC USES eax ebx ecx edx esi edi
 
  ;draws the title for the card selections.
  RedrawDraft:
+  mov eax, lightGray + (BG_COLOR * 16)
+  call SetTextColor
   call Clrscr
   mov dl, 4
   mov dh, 2
@@ -111,10 +113,10 @@ DraftStartingCards PROC USES eax ebx ecx edx esi edi
 
   cmp draftSelected[ebx],1
   je PickedRowColors
-  mov eax, white + (black*16)
+  mov eax, white + (BG_COLOR * 16)
   jmp SetRowColor
  PickedRowColors:
-  mov eax, lightGreen + (black * 16)
+  mov eax, lightGreen + (BG_COLOR * 16)
  SetRowColor:
   call SetTextColor
   ; Print "[1] " through "[5] " prefix 
@@ -204,7 +206,7 @@ DraftStartingCards PROC USES eax ebx ecx edx esi edi
  DoneDraft:
   mov eax, 450
   call Delay
-  mov eax, lightGray + (black * 16)
+  mov eax, lightGray + (BG_COLOR * 16)
   call SetTextColor
   call Clrscr
   ret
