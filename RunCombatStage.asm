@@ -61,9 +61,9 @@ HandleCombatMouse:
 
  cmp eax, 22		;Check end turn button with hitbox (Y =22, X = 60..74; SUBJECT TO CHANGE)
  jne CheckHandClick
- cmp ebx, 60
+ cmp ebx, 2
  jl CheckHandClick
- cmp ebx, 74
+ cmp ebx, 17
  jg CheckHandClick
  jmp DoEndTurn
 
