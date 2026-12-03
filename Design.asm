@@ -67,6 +67,44 @@ kernel_daemon30 BYTE "        @@@@@@@@@@@@@@@@@@@@@@@@~~-\/   |   \/ -~~@@@@@@@@
 kernel_daemon31 BYTE "        @@@@@@@@@@@@@@@@@@@@@@@(=)=;==========;=(=)@@@@@@@@@@@@@@@@@@@@@@ ",0
 kernel_daemon32 BYTE "        @@@@@@@@@@@@@@@@@@@@@@@@@@@;    |     ;@@@@@@@@@@@@@@@@@@@@@@@@@@   ",0
 
+boss1 BYTE "ASSEMBLY OF GOD",0
+boss2 BYTE "     ,     .",0
+boss3 BYTE "        /(     )\               A",0
+boss4 BYTE "   .--.( `.___.' ).--.         /_\",0
+boss5 BYTE "   `._ `%_&%#%$_ ' _.'     /| <___> |\",0
+boss6 BYTE "      `|(@\*%%/@)|'       / (  |L|  ) \",0
+boss7 BYTE "       |  |%%#|  |       J d8bo|=|od8b L",0
+boss8 BYTE "        \ \$#%/ /        | 8888|=|8888 |",0
+boss9 BYTE "        |\|%%#|/|        J Y8P""|=|""Y8P F",0
+boss10 BYTE "        | (.""."")%|         \ (  |L|  ) /",0
+boss11 BYTE "    ___.'  `-'  `.___      \|  |L|  |/",0
+boss12 BYTE "  .'#*#`-       -'$#*`.       / )|",0
+boss13 BYTE " /#%^#%*_ *%^%_  #  %$%\    .J (__)",0
+boss14 BYTE " #&  . %%%#% ###%*.   *%\.-'&# (__)",0
+boss15 BYTE " %*  J %.%#_|_#$.\J* \ %'#%*^  (__)",0
+boss16 BYTE " *#% J %$%%#|#$#$ J\%   *   .--|(_)",0
+boss17 BYTE " |%  J\ `%%#|#%%' / `.   _.'   |L|",0
+boss18 BYTE " |#$%||` %%%$### '|   `-'      |L|",0
+boss19 BYTE "(#%%||` #$#$%%% '|            |L|",0
+boss20 BYTE " | ##||  $%%.%$%  |            |L|",0
+boss21 BYTE " |$%^||   $%#$%   |  VK/cf     |L|",0
+boss22 BYTE " |&^ ||  #%#$%#%  |            |L|",0
+boss23 BYTE " |#$*|| #$%$$#%%$ |\           |L|",0
+boss24 BYTE " ||||||  %%(@)$#  |\\          |L|",0
+boss25 BYTE " `|||||  #$$|%#%  | L|         |L|",0
+boss26 BYTE "      |  #$%|$%%  | ||l        |L|",0
+boss27 BYTE "      |  ##$H$%%  | |\\        |L|",0
+boss28 BYTE "      |  #%%H%##  | |\\|       |L|",0
+boss29 BYTE "      |  ##% $%#  | Y|||       |L|",0
+boss30 BYTE "      J $$#* *%#% L  |E/",0
+boss31 BYTE "      (__ $F J$ __)  F/",0
+boss32 BYTE "      J#%$ | |%%#%L",0
+boss33 BYTE "      |$$%#& & %%#|",0
+boss34 BYTE "      J##$ J % %%$F",0
+boss35 BYTE "       %$# * * %#&",0
+boss36 BYTE "       %#$ | |%#$%",0
+boss37 BYTE "     /#$# /   \ %$%\ ",0
+boss38 BYTE "    ooooO'     `Ooooo    ",0
 
 ; ---- pointer tables ----
 monsterTable DWORD OFFSET monster1
@@ -124,6 +162,45 @@ kernelDaemonTable DWORD OFFSET kernel_daemon1
             DWORD OFFSET kernel_daemon30
             DWORD OFFSET kernel_daemon31
             DWORD OFFSET kernel_daemon32
+
+boss_table DWORD OFFSET boss1
+          DWORD OFFSET boss2
+          DWORD OFFSET boss3
+          DWORD OFFSET boss4
+          DWORD OFFSET boss5
+          DWORD OFFSET boss6
+          DWORD OFFSET boss7
+          DWORD OFFSET boss8
+          DWORD OFFSET boss9
+          DWORD OFFSET boss10
+          DWORD OFFSET boss11
+          DWORD OFFSET boss12
+          DWORD OFFSET boss13
+          DWORD OFFSET boss14
+          DWORD OFFSET boss15
+          DWORD OFFSET boss16
+          DWORD OFFSET boss17
+          DWORD OFFSET boss18
+          DWORD OFFSET boss19
+          DWORD OFFSET boss20
+          DWORD OFFSET boss21
+          DWORD OFFSET boss22
+          DWORD OFFSET boss23
+          DWORD OFFSET boss24
+          DWORD OFFSET boss25
+          DWORD OFFSET boss26
+          DWORD OFFSET boss27
+          DWORD OFFSET boss28
+          DWORD OFFSET boss29
+          DWORD OFFSET boss30
+          DWORD OFFSET boss31
+          DWORD OFFSET boss32
+          DWORD OFFSET boss33
+          DWORD OFFSET boss34
+          DWORD OFFSET boss35
+          DWORD OFFSET boss36
+          DWORD OFFSET boss37
+          DWORD OFFSET boss38
 
 .code
 MONSTER_LINES EQU 23
