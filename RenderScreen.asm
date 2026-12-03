@@ -621,6 +621,25 @@ RenderGameOver PROC USES eax
     call Gotoxy
     mov edx, OFFSET divider
     call WriteString
+
+    ; GAME OVER ASCII Banner (Rows 5..8)
+    mov dh, 5
+    mov dl, 34
+    call Gotoxy
+    mov edx, OFFSET lossArt1
+    call WriteString
+
+    mov dh, 6
+    mov dl, 34
+    call Gotoxy
+    mov edx, OFFSET lossArt2
+    call WriteString
+
+    mov dh, 7
+    mov dl, 34
+    call Gotoxy
+    mov edx, OFFSET lossArt3
+    call WriteString
  ret
 RenderGameOver ENDP
 END
