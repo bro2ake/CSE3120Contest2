@@ -157,4 +157,20 @@ ColumnOK:
     loop MonsterLoop
     ret
 DrawArtRight ENDP
-
+DrawMonster1 PROC USES eax ebx ecx esi
+    mov esi, OFFSET monsterTable
+    mov ecx, MONSTER_LINES
+    mov ebx, MONSTER_WIDTH
+    mov eax, lightRed + (BG_COLOR * 16)
+    call DrawArtRight
+    ret
+DrawMonster1 ENDP
+DrawKernelDaemon PROC USES eax ebx ecx esi
+    mov esi, OFFSET kernelDaemonTable
+    mov ecx, KERNEL_LINES
+    mov ebx, KERNEL_WIDTH
+    mov eax, lightCyan + (BG_COLOR * 16)
+    call DrawArtRight
+    ret
+DrawKernelDaemon ENDP
+END
