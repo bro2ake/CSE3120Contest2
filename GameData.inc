@@ -1,4 +1,4 @@
-BG_COLOR EQU 8   ; game background color (8 = dark gray, 7 = light gray)
+BG_COLOR EQU 0   ; game background color (8 = dark gray, 7 = light gray)
 ; ---- Win32 console fallbacks (only defined if Irvine32/SmallWin lacks them) ----
 IFNDEF TRUE
  TRUE EQU 1

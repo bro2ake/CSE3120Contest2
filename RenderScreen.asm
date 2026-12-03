@@ -86,7 +86,7 @@ strVicCards BYTE " cards",0
 
 .code
 RenderTitle PROC USES edx
- mov eax, lightGray + (BG_COLOR * 16) ;set background black with light gray text
+ mov eax, black + (BG_COLOR * 16) ;set background black with light gray text
  call SetTextColor
  call Clrscr
 
@@ -239,7 +239,7 @@ RenderTitle PROC USES edx
 
  StartSelected:
   ; Reset the text color and clear screen before entering next screen
-  mov eax, lightGray + (BG_COLOR * 16)
+  mov eax, black + (BG_COLOR * 16)
   call SetTextColor
   call Clrscr
   ret
@@ -369,7 +369,7 @@ RenderTitle PROC USES edx
    call WriteDec
 
   DrawDivider:
-   mov eax, lightGray + (BG_COLOR * 16) ; you had edx bro
+   mov eax, black + (BG_COLOR * 16) ; you had edx bro
    call SetTextColor
    mov dl, 2
    mov dh, 7
@@ -630,7 +630,7 @@ RenderVictory ENDP
 
 RenderGameOver PROC USES eax
  ; TODO: Show game loss screen, delay for a few seconds, and then return to home screen for replayability.
-    mov eax, lightGray + (BG_COLOR * 16)
+    mov eax, black + (BG_COLOR * 16)
     call SetTextColor
     call Clrscr
 
