@@ -48,9 +48,9 @@ DrawOneCard PROC USES eax ecx esi
   mov esi, drawCount
   mov al, drawPile[esi]
   cmp al, 1
-  jl DrawOneCard
+  jl DoneDraw
   cmp al, 23
-  jg DrawOneCard
+  jg DoneDraw
 
   ;push into handPile
   mov esi, handCount

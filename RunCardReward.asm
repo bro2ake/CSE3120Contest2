@@ -149,7 +149,7 @@ REWARD_POOL_SIZE	EQU	3
 
    cmp inputRec.EventType, KEY_EVENT
    je HandleRewardKey
-   cmp inputRec. EventType, MOUSE_EVENT
+   cmp inputRec.EventType, MOUSE_EVENT
    je HandleRewardMouse
    jmp RewardInputLoop          ;If nothing happens loop back
 

@@ -79,7 +79,7 @@ EndTurn PROC USES eax ebx ecx edx esi
   jle Skip1
   dec playerVulnerable
  Skip1:
-  cmp playerWeak,9
+  cmp playerWeak,0
   jle Skip2
   dec playerWeak
  Skip2:
