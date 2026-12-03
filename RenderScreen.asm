@@ -558,6 +558,15 @@ RenderVictory PROC USES eax edx
     call Gotoxy
     mov edx, OFFSET divider
     call WriteString
+
+    ; Subtitle and Run  Stats
+    mov eax, lightCyan + (black * 16)
+    call SetTextColor
+    mov dh, 13
+    mov dl, 34
+    call Gotoxy
+    mov edx, OFFSET strVicSub
+    call WriteString
  ret
 RenderVictory ENDP
 
