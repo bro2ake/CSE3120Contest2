@@ -38,12 +38,18 @@ kernel_daemon1 BYTE "                        __,-----,,,,  ,,,--------,__  ",0
 karnel_daemon2 BYTE "                     _-/|\\/|\\/|\\\|\//\\\//|/|//|\\_ ",0
 kernel_daemon3 BYTE "                    /|\/\//\\\\\\\\\\//////////////\\\\ " ,0                         ,0
 kernel_daemon4 BYTE "                  //|//           \\\///            |\\|\  ",0
-kernel_daemon5 BYTE "          ,-'  .  .  .  .  .
-kernel_daemon6 BYTE "       ,-'  .  .  .  .  .  .  .  .  .  .  .  .  .   `-, ",0
-kernel_daemon7 BYTE "    ,-'  .  .  .  .  .  ",0
-kernel_daemon8 BYTE " ,-'  .  .  .  .  .  .  .  .  .  .  .  .  .   `-, ",0
-kernel_daemon9 BYTE ",'  .  .  .  .  .  .
-kernel_daemon10 BYTE ",'  .  .  .  .  .  .  .  .  .  .  .  .  .   `-, ",0
+kernel_daemon5 BYTE "                  //|//           \\\///            |\\|\ ",0
+kernel_daemon6 BYTE "                 ///|\/             \/               \|\|\ ",0
+kernel_daemon7 BYTE "                |/|//                                 |\\|\   ",0
+kernel_daemon8 BYTE "                |/|/                                    \|\|\ ",0
+kernel_daemon9 BYTE "                ///;    ,,=====,,,  ~~-~~  ,,,=====,,    ;|\|\ ",0
+kernel_daemon10 BYTE "               |/|/   '"          `'     '"          "'   ;|\|",0
+kaenel_daemon11 BYTE "                                                                ",0
+kaenel_daemon12 BYTE "                                                                ",0
+kaenel_daemon13 BYTE "                                                                ",0
+kaenel_daemon14 BYTE "                                                                ",0
+kaenel_daemon15 BYTE "                                                                ",0
+kaenel_daemon16 BYTE "                                                                ",0
 .code
 MONSTER_WIDTH EQU 50          
 ;drawings for the first boss
