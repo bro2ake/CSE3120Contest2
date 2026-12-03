@@ -131,18 +131,23 @@ MONSTER_WIDTH EQU 55
 KERNEL_LINES  EQU 32
 KERNEL_WIDTH  EQU 88        
 ;drawings for the first boss
-DrawMonster1 PROC USES eax ebx ecx edx esi
-    call GetMaxXY             
-    sub dx, MONSTER_WIDTH     ; start columm for drawing monster
+DrawArtRight PROC USES eax ebx ecx edx esi edi
+    mov edi, eax              ; save color
+    push ebx
+    push ecx
+    call GetMaxXY             ; AX = rows, DX = columns
+    pop ecx
+    pop ebx
+    sub dx, bx                ; start column = columns - width
     jns ColumnOK
-    xor dx, dx                
+    xor dx, dx               
 ColumnOK:
     mov bh, dl               
 
     mov eax, lightRed + (black * 16)
     call SetTextColor
     mov esi, OFFSET monsterTable
-    mov ecx, 23               
+    mov ecx, MONSTER_LINES               
     mov bl, 1                
     mov dl, bh
     mov dh, bl
