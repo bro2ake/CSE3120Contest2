@@ -640,6 +640,19 @@ RenderGameOver PROC USES eax
     call Gotoxy
     mov edx, OFFSET lossArt3
     call WriteString
+
+    mov dh, 8
+    mov dl, 34
+    call Gotoxy
+    mov edx, OFFSET lossArt4
+    call WriteString
+
+    ; Bottom Divider
+    mov dh, 10
+    mov dl, 32
+    call Gotoxy
+    mov edx, OFFSET divider
+    call WriteString
  ret
 RenderGameOver ENDP
 END
