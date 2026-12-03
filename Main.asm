@@ -72,6 +72,7 @@ main PROC
 
   PromptReplay:
    ;wait for 'R' or 'r' to restart or 'Q'/ESC to exit
+   INVOKE FlushConsoleInputBuffer, hStdIn
    call ReadChar
    cmp al, 'r'
    je GameRestart
