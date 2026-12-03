@@ -514,20 +514,22 @@ RenderTitle PROC USES edx
    ;Reset default text color
    mov eax, lightGray + (BG_COLOR * 16)
    call SetTextColor
-    mov eax, currentStage
+   mov eax, currentStage
    cmp eax, 0
-   je  DrawStage1Art
+   je  DrawArtStage1
    cmp eax, 1
-   je  DrawStage2Art
+   je  DrawArtStage2
    call DrawBoss
-   jmp ArtDone
-DrawStage1Art:
+   jmp DrawArtDone
+DrawArtStage1:
    call DrawMonster1
-   jmp ArtDone
-DrawStage2Art:
+   jmp DrawArtDone
+DrawArtStage2:
    call DrawKernelDaemon
-ArtDone:
-   ret
+DrawArtDone:
+   mov eax, lightGray + (BG_COLOR * 16)
+   call SetTextColor
+ret
 RenderCombat ENDP
 
 RenderVictory PROC USES eax edx
