@@ -86,11 +86,11 @@ strVicCards BYTE " cards",0
 
 .code
 RenderTitle PROC USES edx
- mov eax, lightGray + (black * 16) ;set background black with light gray text
+ mov eax, lightGray + (BG_COLOR * 16) ;set background black with light gray text
  call SetTextColor
  call Clrscr
 
- mov eax, lightCyan + (black*16)
+ mov eax, lightCyan + (BG_COLOR * 16)
  call SetTextColor
 
  mov dh, 2 
@@ -232,11 +232,14 @@ RenderTitle PROC USES edx
  jmp TitleInputLoop
 
  ExitProgram:
+  mov eax, lightGray + (black * 16)
+  call SetTextColor
+  call Clrscr
   INVOKE ExitProcess,0
 
  StartSelected:
   ; Reset the text color and clear screen before entering next screen
-  mov eax, lightGray + (black*16)
+  mov eax, lightGray + (BG_COLOR * 16)
   call SetTextColor
   call Clrscr
   ret
@@ -254,10 +257,12 @@ RenderTitle PROC USES edx
  RenderTitle ENDP
 
  RenderCombat PROC USES eax ebx ecx edx esi
+  mov eax, lightGray + (BG_COLOR * 16)
+  call SetTextColor
   call Clrscr
 
   ; Top Stage Banner on Row 1
-  mov eax, lightCyan + (black * 16)
+  mov eax, lightCyan + (BG_COLOR * 16)
   call SetTextColor
   mov dl, 2
   mov dh, 1
@@ -270,7 +275,7 @@ RenderTitle PROC USES edx
   mov edx, OFFSET strHudBar
   call WriteString
   ; Enemy Name, HP, Block & Statuses on Rows 3,4
-  mov eax, lightRed + (black * 16)
+  mov eax, lightRed + (BG_COLOR * 16)
   call SetTextColor
   mov dl, 4
   mov dh, 3
@@ -283,7 +288,7 @@ RenderTitle PROC USES edx
   mov dl, 4
   mov dh, 4
   call Gotoxy
-  mov eax, white + (black * 16)
+  mov eax, white + (BG_COLOR * 16)
   call SetTextColor
   mov eax, enemyHP
   call WriteDec
@@ -330,7 +335,7 @@ RenderTitle PROC USES edx
    mov dl, 4
    mov dh, 5
    call Gotoxy
-   mov eax, yellow + (black * 16)
+   mov eax, yellow + (BG_COLOR * 16)
    call SetTextColor
    mov edx, OFFSET strIntentLabel
    call WriteString
@@ -364,7 +369,7 @@ RenderTitle PROC USES edx
    call WriteDec
 
   DrawDivider:
-   mov eax, gray + (black * 16) ; you had edx bro
+   mov eax, lightGray + (BG_COLOR * 16) ; you had edx bro
    call SetTextColor
    mov dl, 2
    mov dh, 7
@@ -376,7 +381,7 @@ RenderTitle PROC USES edx
    mov dl, 4
    mov dh, 9
    call Gotoxy
-   mov eax, lightGreen + (black*16)
+   mov eax, lightGreen + (BG_COLOR * 16)
    call SetTextColor
    mov edx, OFFSET strPlayerLabel
    call WriteString
@@ -425,7 +430,7 @@ RenderTitle PROC USES edx
    mov dl, 4
    mov dh, 10
    call Gotoxy
-   mov eax, lightCyan + (black * 16)
+   mov eax, lightCyan + (BG_COLOR * 16)
    call SetTextColor
    mov edx, OFFSET strEnergyTag
    call WriteString
@@ -437,7 +442,7 @@ RenderTitle PROC USES edx
    call WriteDec
 
    ;Draws the discard and hand pile tags
-   mov eax, lightGray + (black * 16)
+   mov eax, lightGray + (BG_COLOR * 16)
    call SetTextColor
    mov edx, OFFSET strPileTag
    call WriteString
@@ -452,7 +457,7 @@ RenderTitle PROC USES edx
    mov dl, 4
    mov dh,12
    call Gotoxy
-   mov eax, white + (black*16)
+   mov eax, white + (BG_COLOR * 16)
    call SetTextColor
    mov edx, OFFSET strHandHeader
    call WriteString
@@ -472,10 +477,10 @@ RenderTitle PROC USES edx
    movzx eax, uiCostTable[esi-1]
    cmp playerEnergy, eax
    jl CardUnaffordable
-   mov eax, white+(black*16)
+   mov eax, white+(BG_COLOR * 16)
    jmp ApplyCardColor
   CardUnaffordable:
-   mov eax, gray + (black * 16)
+   mov eax, lightGray + (BG_COLOR * 16)
   ApplyCardColor:
    call SetTextColor
    ; Print the card number [1] through [9]
