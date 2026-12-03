@@ -33,21 +33,21 @@ monster22 BYTE "               ~~~~~--------,.___     -FIRE SENTRY",0
 monster23 BYTE "                                 ```\_",0
 
 .code
+MONSTER_WIDTH EQU 50          
+;drawings for the first boss
 DrawMonster1 PROC USES eax ebx ecx edx esi
-    mov eax, lightRed + (black * 16)
-    call SetTextColor
-    mov esi, OFFSET monsterTable
-    mov ecx, 23
-    mov bl, 1 
+    call GetMaxXY             
+    sub dx, MONSTER_WIDTH     ; start column = width - 50
+    jns ColumnOK
+    xor dx, dx                
 ColumnOK:
-    mov bh, dl                ; bh = start column
+    mov bh, dl               
 
     mov eax, lightRed + (black * 16)
     call SetTextColor
     mov esi, OFFSET monsterTable
-    mov ecx, 23               ; number of art lines
-    mov bl, 1                 ; bl = current row                ; starting row
-MonsterLoop:
+    mov ecx, 23               
+    mov bl, 1                
     mov dl, bh
     mov dh, bl
     call Gotoxy
