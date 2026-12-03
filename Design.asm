@@ -8,22 +8,21 @@ INCLUDE Structs.inc
 INCLUDE GameData.inc
 .data
 ; monster 1 stuff
-monster1 BYTE "         _,--~~~ ",0
-monster2 BYTE "         .'    `.  ",0
-monster3 BYTE "          /' .  .  \` ",0 
-monster4 BYTE "        |           |  ",0
-monster5 BYTE "        |           :   ",0
-monster6 BYTE "      /_,-==/     .'  ",0
-monster7 BYTE "     /'`\*  ;      :   ",0
+monster1 BYTE "                                       _,--~~~ ",0
+monster2 BYTE "                                     .'    `.  ",0
+monster3 BYTE "                                   /' .  .  \` ",0 
+monster4 BYTE "                                   |           |  ",0
+monster5 BYTE "                                   |           :   ",0
+monster6 BYTE "                                  /_,-==/     .'  ",0
+monster7 BYTE "                                 /'`\*  ;      :   ",0
 monster8 BYTE "                                 :'    `-        :   ",0
 monster9 BYTE "                                 `~*,'     .     :   ",0
 monster10 BYTE "                                :__.,._  `;  :       ",0
 monster11 BYTE "                                 `\'    )  '  `,      ",0
-monster12 BYTE "                                \-/  '     )      ",0
-monster13 BYTE "                                 :'          \ _   ",0
-monster14 BYTE "                                `~---,-~    `,)    ",0
-monster15 BYTE "          ___                   \     /~`\  ",0
-monster15 BYTE "          ___                   \     /~`\  ",0
+monster12 BYTE "                                     \-/  '     )      ",0
+monster13 BYTE "                                     :'          \ _   ",0
+monster14 BYTE "                                    `~---,-~    `,)    ",0
+monster15 BYTE "                                 `~---,-~    `,)    ",0
 monster16 BYTE "    \---__ `;~~~-------------~~~(| _-'    `,",0
 monster17 BYTE "  ---, ' \`-._____     _______.---'         \",0
 monster18 BYTE " \--- `~~-`,      ~~~~~~                     `,",0
