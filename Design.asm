@@ -115,8 +115,21 @@ kernelDaemonTable DWORD OFFSET kernel_daemon1
             DWORD OFFSET kernel_daemon21
             DWORD OFFSET kernel_daemon22
             DWORD OFFSET kernel_daemon23
+            DWORD OFFSET kernel_daemon24
+            DWORD OFFSET kernel_daemon25
+            DWORD OFFSET kernel_daemon26
+            DWORD OFFSET kernel_daemon27
+            DWORD OFFSET kernel_daemon28
+            DWORD OFFSET kernel_daemon29
+            DWORD OFFSET kernel_daemon30
+            DWORD OFFSET kernel_daemon31
+            DWORD OFFSET kernel_daemon32
+
 .code
-MONSTER_WIDTH EQU 50          
+MONSTER_LINES EQU 23
+MONSTER_WIDTH EQU 55
+KERNEL_LINES  EQU 32
+KERNEL_WIDTH  EQU 88        
 ;drawings for the first boss
 DrawMonster1 PROC USES eax ebx ecx edx esi
     call GetMaxXY             
