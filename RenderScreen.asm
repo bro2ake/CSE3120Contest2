@@ -345,7 +345,7 @@ RenderTitle PROC USES edx
    call WriteDec
 
   DrawDivider:
-   mov edx, gray + (black * 16)
+   mov eax, gray + (black * 16) ; you had edx bro
    call SetTextColor
    mov dl, 2
    mov dh, 7
