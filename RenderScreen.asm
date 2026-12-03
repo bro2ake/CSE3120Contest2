@@ -653,6 +653,18 @@ RenderGameOver PROC USES eax
     call Gotoxy
     mov edx, OFFSET divider
     call WriteString
+
+    ; Failure Reason and Stage
+    mov eax, yellow + (black * 16)
+    call SetTextColor
+    mov dh, 13
+    mov dl, 31
+    call Gotoxy
+    mov edx, OFFSET strLossSub
+    call WriteString
+    mov eax, currentStage
+    inc eax                         ; Convert 0-based stage index to 1 through 3
+    call WriteDec
  ret
 RenderGameOver ENDP
 END
