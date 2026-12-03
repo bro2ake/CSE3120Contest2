@@ -65,6 +65,23 @@ uiCostTable     BYTE 1, 1, 2
                 BYTE 1, 1, 2, 1, 0
                 BYTE 3, 1, 1, 0, 1
                 BYTE 2, 1, 2, 1, 2
+
+vicArt1     BYTE " __   __ ___   ___  _____   ___   ___  __   __", 0
+vicArt2     BYTE " \ \ / /|_ _| / __||_   _| / _ \ | _ \ \ \ / /", 0
+vicArt3     BYTE "  \ V /  | | | (__   | |  | (_) ||   /  \ V / ", 0
+vicArt4     BYTE "   \_/  |___| \___|  |_|   \___/ |_|_\   |_|  ", 0
+
+lossArt1    BYTE "  ___    _    __  __  ___    ___  __   __ ___  ___ ", 0
+lossArt2    BYTE " / __|  /_\  |  \/  || __|  / _ \ \ \ / /| __|| _ \", 0
+lossArt3    BYTE "| (_ | / _ \ | |\/| || _|  | (_) | \ V / | _| |   /", 0
+lossArt4    BYTE " \___|/_/ \_\|_|  |_||___|  \___/   \_/  |___||_|_\", 0
+
+strVicSub   BYTE "ALL DAEMONS TERMINATED // SYSTEM INTEGRITY RESTORED", 0
+strVicHp    BYTE "Remaining Core Integrity: ", 0
+strVicDeck  BYTE "Final Compiled Deck Size: ", 0
+strLossSub  BYTE "FATAL EXCEPTION 0xC0000005 // KERNEL COMPROMISED ON STAGE ", 0
+strLossBy   BYTE "Terminated By: ", 0
+
 .code
 RenderTitle PROC USES edx
  mov eax, lightGray + (black * 16) ;set background black with light gray text
