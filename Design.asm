@@ -142,13 +142,11 @@ DrawArtRight PROC USES eax ebx ecx edx esi edi
     jns ColumnOK
     xor dx, dx               
 ColumnOK:
-    mov bh, dl               
-
-    mov eax, lightRed + (black * 16)
+    mov bh, dl                ; bh = start column
+    mov eax, edi
     call SetTextColor
-    mov esi, OFFSET monsterTable
-    mov ecx, MONSTER_LINES               
-    mov bl, 1                
+    mov bl, 1    
+    MonsterLoop:
     mov dl, bh
     mov dh, bl
     call Gotoxy
@@ -158,4 +156,5 @@ ColumnOK:
     inc bl
     loop MonsterLoop
     ret
-DrawMonster1 ENDP
+DrawArtRight ENDP
+
