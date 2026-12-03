@@ -82,6 +82,7 @@ strVicDeck  BYTE "Final Compiled Deck Size: ", 0
 strLossSub  BYTE "FATAL EXCEPTION 0xC0000005 // KERNEL COMPROMISED ON STAGE ", 0
 strLossBy   BYTE "Terminated By: ", 0
 strReplay   BYTE ">>> Press [R] to Reboot Run   |   Press any other key to Exit <<<", 0
+strVicCards BYTE " cards",0
 
 .code
 RenderTitle PROC USES edx
@@ -589,7 +590,7 @@ RenderVictory PROC USES eax edx
     call WriteString
     mov eax, masterDeckCount
     call WriteDec
-    mov edx, OFFSET strRewardCardsWord
+    mov edx, OFFSET strVicCards
     call WriteString
 
     ; Replay Prompt
@@ -608,6 +609,18 @@ RenderVictory ENDP
 
 RenderGameOver PROC USES eax
  ; TODO: Show game loss screen, delay for a few seconds, and then return to home screen for replayability.
+    mov eax, lightGray + (black * 16)
+    call SetTextColor
+    call Clrscr
+
+    ; Top Divider
+    mov eax, lightRed + (black * 16)
+    call SetTextColor
+    mov dh, 3
+    mov dl, 32
+    call Gotoxy
+    mov edx, OFFSET divider
+    call WriteString
  ret
 RenderGameOver ENDP
 END
