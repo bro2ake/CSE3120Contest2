@@ -234,7 +234,9 @@ MonsterLoop:
     mov dh, bl
     call Gotoxy
     mov edx, [esi]
+    push ecx
     call WriteString
+    pop ecx
     add esi, 4
     inc bl
     loop MonsterLoop
