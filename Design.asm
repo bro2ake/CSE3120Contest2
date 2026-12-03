@@ -206,7 +206,9 @@ boss_table DWORD OFFSET boss1
 MONSTER_LINES EQU 23
 MONSTER_WIDTH EQU 55
 KERNEL_LINES  EQU 32
-KERNEL_WIDTH  EQU 88        
+KERNEL_WIDTH  EQU 88    
+BOSS_LINES    EQU 38
+BOSS_WIDTH    EQU 42    
 ;drawings for the first boss
 DrawArtRight PROC USES eax ebx ecx edx esi edi
     mov edi, eax              ; save color
@@ -250,4 +252,12 @@ DrawKernelDaemon PROC USES eax ebx ecx esi
     call DrawArtRight
     ret
 DrawKernelDaemon ENDP
+DrawBoss PROC USES eax ebx ecx esi
+    mov esi, OFFSET boss_table
+    mov ecx, BOSS_LINES
+    mov ebx, BOSS_WIDTH
+    mov eax, lightMagenta + (BG_COLOR * 16)
+    call DrawArtRight
+    ret
+DrawBoss ENDP
 END

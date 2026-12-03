@@ -202,3 +202,4 @@ EXTERNDEF inputRec:INPUT_RECORD
 EXTERNDEF eventsRead:DWORD
 DrawMonster1 PROTO
 DrawKernelDaemon PROTO
+DrawBoss PROTO
