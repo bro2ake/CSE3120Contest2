@@ -512,7 +512,7 @@ RenderTitle PROC USES edx
    call WriteString
 
    ;Reset default text color
-   mov eax, lightGray + (black * 16)
+   mov eax, lightGray + (BG_COLOR * 16)
    call SetTextColor
    ret
 RenderCombat ENDP
@@ -520,12 +520,12 @@ RenderCombat ENDP
 RenderVictory PROC USES eax edx
  ; TODO: Show game victory screen, delay for a few seconds, and then return to home screen for replayability.
 
-    mov eax, lightGray + (black * 16)
+    mov eax, lightGray + (BG_COLOR * 16)
     call SetTextColor
     call Clrscr
 
     ; Top Divider
-    mov eax, lightGreen + (black * 16)
+    mov eax, lightGreen + (BG_COLOR * 16)
     call SetTextColor
     mov dh, 3
     mov dl, 32
@@ -566,7 +566,7 @@ RenderVictory PROC USES eax edx
     call WriteString
 
     ; Subtitle and Run  Stats
-    mov eax, lightCyan + (black * 16)
+    mov eax, lightCyan + (BG_COLOR * 16)
     call SetTextColor
     mov dh, 13
     mov dl, 34
@@ -574,7 +574,7 @@ RenderVictory PROC USES eax edx
     mov edx, OFFSET strVicSub
     call WriteString
 
-    mov eax, white + (black * 16)
+    mov eax, white + (BG_COLOR * 16)
     call SetTextColor
     mov dh, 16
     mov dl, 42
@@ -599,7 +599,7 @@ RenderVictory PROC USES eax edx
     call WriteString
 
     ; Replay Prompt
-    mov eax, yellow + (black * 16)
+    mov eax, yellow + (BG_COLOR * 16)
     call SetTextColor
     mov dh, 21
     mov dl, 27
@@ -607,19 +607,20 @@ RenderVictory PROC USES eax edx
     mov edx, OFFSET strReplay
     call WriteString
 
-    mov eax, lightGray + (black * 16)
+    mov eax, lightGray + (BG_COLOR * 16)
     call SetTextColor
+    INVOKE FlushConsoleInputBuffer, hStdIn
     ret
 RenderVictory ENDP
 
 RenderGameOver PROC USES eax
  ; TODO: Show game loss screen, delay for a few seconds, and then return to home screen for replayability.
-    mov eax, lightGray + (black * 16)
+    mov eax, lightGray + (BG_COLOR * 16)
     call SetTextColor
     call Clrscr
 
     ; Top Divider
-    mov eax, lightRed + (black * 16)
+    mov eax, lightRed + (BG_COLOR * 16)
     call SetTextColor
     mov dh, 3
     mov dl, 32
@@ -660,7 +661,7 @@ RenderGameOver PROC USES eax
     call WriteString
 
     ; Failure Reason and Stage
-    mov eax, yellow + (black * 16)
+    mov eax, yellow + (BG_COLOR * 16)
     call SetTextColor
     mov dh, 13
     mov dl, 31
@@ -671,7 +672,7 @@ RenderGameOver PROC USES eax
     inc eax                         ; Convert 0-based stage index to 1 through 3
     call WriteDec
 
-    mov eax, white + (black * 16)
+    mov eax, white + (BG_COLOR * 16)
     call SetTextColor
     mov dh, 16
     mov dl, 38
@@ -682,7 +683,7 @@ RenderGameOver PROC USES eax
     call WriteString
 
     ; Replay Prompt
-    mov eax, lightCyan + (black * 16)
+    mov eax, lightCyan + (BG_COLOR * 16)
     call SetTextColor
     mov dh, 21
     mov dl, 27
@@ -690,8 +691,9 @@ RenderGameOver PROC USES eax
     mov edx, OFFSET strReplay
     call WriteString
 
-    mov eax, lightGray + (black * 16)
+    mov eax, lightGray + (BG_COLOR * 16)
     call SetTextColor
+    INVOKE FlushConsoleInputBuffer, hStdIn
     ret
 RenderGameOver ENDP
 END
